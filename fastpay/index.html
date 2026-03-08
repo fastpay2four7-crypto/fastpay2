@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Fastpay</title>
+
+<meta name="description" content="Fastpay - Secure Digital Payment Platform">
+
+<!-- Content Security Policy for local development: allow self and local devtools/connect -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob: https: http:; connect-src http://127.0.0.1:5500 ws: ws://127.0.0.1:5500 http: https:; img-src * data: blob:; script-src 'self' https: 'unsafe-inline'; style-src 'self' https: 'unsafe-inline';">
+
+<!-- Prevent browser attempting to GET /favicon.ico and 404 -->
+<link rel="icon" href="data:;base64,">
+
+<!-- Auto Redirect -->
+<meta http-equiv="refresh" content="2;url=pages/home.html">
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+background:#f5f6fa;
+margin:0;
+}
+
+.container{
+text-align:center;
+}
+
+h1{
+color:#6C5CE7;
+margin-bottom:10px;
+}
+
+p{
+color:#666;
+font-size:14px;
+}
+
+a{
+color:#6C5CE7;
+text-decoration:none;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Fastpay</h1>
+
+<p>Loading application...</p>
+
+<p>If you are not redirected automatically</p>
+
+<p>
+<a href="pages/home.html">Click here to open Fastpay</a>
+</p>
+
+</div>
+
+<!-- Supabase JS Client -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0"></script>
+
+<script>
+
+setTimeout(function(){
+window.location.href="pages/home.html";
+},2000);
+
+</script>
+
+</body>
+</html>

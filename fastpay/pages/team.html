@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Team - Fastpay</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+html,body{height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;}
+body{background:#f5f6fa;color:#333;}
+.page-container{max-width:480px;margin:0 auto;background:#fff;min-height:100vh;padding-bottom:80px;}
+.header{background:linear-gradient(135deg,#6C5CE7,#a29bfe);padding:20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;}
+.header h2{color:#fff;font-size:20px;}
+.header a{color:#fff;font-size:20px;}
+.stats-row{display:flex;gap:10px;padding:15px;}
+.stat-card{flex:1;background:#fff;padding:15px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,0.08);text-align:center;}
+.stat-card p{font-size:11px;color:#888;}
+.stat-card h3{font-size:20px;color:#6C5CE7;margin-top:5px;}
+.commission-section{padding:15px;}
+.commission-card{background:#fff;margin-bottom:10px;padding:14px;border-radius:14px;border:1px solid #eceefe;box-shadow:0 10px 26px rgba(108,92,231,0.10);color:#2e2a52;display:flex;justify-content:space-between;align-items:center;cursor:default;position:relative;overflow:hidden;}
+.commission-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#6C5CE7;}
+.commission-card.direct:before{background:#00B894;}
+.commission-card.indirect:before{background:#6C5CE7;}
+.commission-info h3{font-size:14px;font-weight:800;letter-spacing:0.1px;}
+.commission-info p{font-size:11px;color:#6b6b7e;margin-top:2px;opacity:1;}
+.commission-rate{font-size:13px;font-weight:900;padding:8px 10px;border-radius:999px;border:1px solid rgba(108,92,231,0.20);background:rgba(108,92,231,0.10);color:#6C5CE7;min-width:64px;text-align:center;}
+.commission-card.direct .commission-rate{border-color:rgba(0,184,148,0.22);background:rgba(0,184,148,0.12);color:#00B894;}
+.revenue-row{display:flex;gap:10px;padding:0 15px 15px;}
+.revenue-card{flex:1;background:#fff;padding:15px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,0.08);text-align:center;}
+.revenue-card p{font-size:11px;color:#888;}
+.revenue-card h3{font-size:18px;color:#00B894;margin-top:5px;}
+.referral-box{background:#fff;margin:15px;padding:20px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,0.08);}
+.referral-box h3{font-size:16px;margin-bottom:5px;}
+.referral-box p{font-size:12px;color:#888;margin-bottom:15px;}
+.referral-input{display:flex;background:#f5f6fa;border-radius:8px;overflow:hidden;margin-bottom:15px;}
+.referral-input input{flex:1;padding:12px;border:none;background:transparent;font-size:12px;}
+.referral-input button{background:#6C5CE7;color:#fff;border:none;padding:12px 15px;cursor:pointer;}
+.social-share{display:flex;gap:10px;justify-content:center;margin-bottom:15px;}
+.social-btn{width:50px;height:50px;border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;}
+.social-btn.telegram{background:#0088cc;}
+.social-btn.whatsapp{background:#25D366;}
+.social-btn.qrcode{background:#6C5CE7;}
+.social-btn.facebook{background:#1877F2;}
+.share-btn{width:100%;background:linear-gradient(135deg,#6C5CE7,#a29bfe);color:#fff;border:none;padding:15px;border-radius:12px;font-weight:600;cursor:pointer;}
+.qr-modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:1000;align-items:center;justify-content:center;}
+.qr-modal.show{display:flex;}
+.qr-content{background:#fff;padding:25px;border-radius:12px;width:85%;max-width:320px;text-align:center;}
+.qr-content h3{margin-bottom:15px;color:#333;}
+.qr-code{width:200px;height:200px;background:#f5f6fa;margin:0 auto 15px;display:flex;align-items:center;justify-content:center;border-radius:8px;}
+.qr-code img{max-width:100%;max-height:100%;}
+.close-qr{background:#eee;color:#333;border:none;padding:10px 30px;border-radius:20px;cursor:pointer;margin-top:10px;}
+.team-list{background:#fff;margin:15px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,0.08);overflow:hidden;}
+.team-header{padding:15px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center;}
+.team-header h3{font-size:16px;}
+.team-header span{font-size:12px;color:#888;}
+.team-item{display:flex;justify-content:space-between;align-items:center;padding:15px;border-bottom:1px solid #eee;}
+.team-item:last-child{border-bottom:none;}
+.member-info{display:flex;align-items:center;gap:12px;}
+.member-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#6C5CE7,#a29bfe);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;}
+.member-info h4{font-size:14px;}
+.member-info p{font-size:11px;color:#888;}
+.level{font-size:11px;padding:4px 10px;border-radius:15px;}
+.level.direct{background:rgba(0,184,148,0.15);color:#00B894;}
+.level.indirect{background:rgba(253,203,110,0.3);color:#f39c12;}
+.empty-team{padding:30px;text-align:center;color:#888;}
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #eee;z-index:100;}
+.nav-item{text-align:center;color:#888;font-size:11px;text-decoration:none;}
+.nav-item i{font-size:20px;display:block;margin-bottom:3px;}
+.nav-item.active{color:#6C5CE7;}
+.center-btn{background:linear-gradient(135deg,#6C5CE7,#a29bfe);color:#fff;width:45px;height:45px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-top:-20px;}
+</style>
+</head>
+<body>
+<div class="page-container">
+<div class="header">
+<a href="home.html"><i class="fa fa-arrow-left"></i></a>
+<h2>My Team</h2>
+<div></div>
+</div>
+<div class="stats-row">
+<div class="stat-card"><p>Total Members</p><h3 id="totalMembers">0</h3></div>
+<div class="stat-card"><p>Direct (A)</p><h3 id="directMembers">0</h3></div>
+<div class="stat-card"><p>Indirect (B)</p><h3 id="indirectMembers">0</h3></div>
+</div>
+<div class="commission-section">
+<div class="commission-card direct">
+<div class="commission-info"><h3>Direct (A)</h3><p>1% Commission</p></div>
+<span class="commission-rate">1%</span>
+</div>
+<div class="commission-card indirect">
+<div class="commission-info"><h3>Indirect (B)</h3><p>0.5% Commission</p></div>
+<span class="commission-rate">0.5%</span>
+</div>
+</div>
+<div class="revenue-row">
+<div class="revenue-card"><p>Total Revenue</p><h3 id="totalRevenue">₹0</h3></div>
+<div class="revenue-card"><p>Today Revenue</p><h3 id="todayRevenue">₹0</h3></div>
+<div class="revenue-card"><p>Yesterday Revenue</p><h3 id="yesterdayRevenue">₹0</h3></div>
+</div>
+<div class="referral-box">
+<h3>Invite Friends</h3>
+<p>Share your referral link and earn commission</p>
+<div class="referral-input">
+<input type="text" id="referralLink" value="" readonly>
+<button onclick="copyReferralLink()"><i class="fa fa-copy"></i></button>
+</div>
+<div class="social-share">
+<button class="social-btn telegram" onclick="shareOnTelegram()"><i class="fa fa-telegram"></i></button>
+<button class="social-btn whatsapp" onclick="shareOnWhatsApp()"><i class="fa fa-whatsapp"></i></button>
+<button class="social-btn qrcode" onclick="showQRCode()"><i class="fa fa-qrcode"></i></button>
+<button class="social-btn facebook" onclick="shareOnFacebook()"><i class="fa fa-facebook"></i></button>
+</div>
+<button class="share-btn" onclick="shareDefault()"><i class="fa fa-share"></i> Share Link</button>
+</div>
+<div class="team-list">
+<div class="team-header"><h3>Team Members</h3><span id="teamCount">0 members</span></div>
+<div id="teamMembersList"></div>
+</div>
+</div>
+<div class="qr-modal" id="qrModal">
+<div class="qr-content">
+<h3>Scan to Join</h3>
+<div class="qr-code"><img src="" alt="QR Code" id="qrImage"></div>
+<button class="close-qr" onclick="closeQRModal()">Close</button>
+</div>
+</div>
+<div class="bottom-nav">
+<a href="home.html" class="nav-item"><i class="fa fa-home"></i><span>Home</span></a>
+<a href="order.html" class="nav-item"><i class="fa fa-list"></i><span>Order</span></a>
+<a href="upi.html" class="nav-item center-btn"><i class="fa fa-plus"></i></a>
+<a href="team.html" class="nav-item active"><i class="fa fa-users"></i><span>Team</span></a>
+<a href="profile.html" class="nav-item"><i class="fa fa-user"></i><span>My</span></a>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../supabase.js/supabase.js"></script>
+<script src="../js/app.js"></script>
+<script>
+function escapeHtml(value) {
+    var str = String(value || '');
+    return str.replace(/&/g, '&amp;').replace(/</g, '<').replace(/>/g, '>').replace(/"/g, '"').replace(/'/g, '&#39;');
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    initApp();
+    loadTeamData();
+    loadTeamMembers();
+});
+
+function loadTeamData() {
+    var userId = localStorage.getItem('userId');
+    if (!userId) {
+        var currentUser = localStorage.getItem('currentUser');
+        if (currentUser) {
+            var user = JSON.parse(currentUser);
+            var refCode = user.my_referral_code || user.referral_code || '';
+            document.getElementById('referralLink').value = 'https://fastpay-earn.netlify.app/register?ref=' + refCode;
+        }
+        return;
+    }
+    
+    if (window.db && typeof window.db.getTeamMembers === 'function') {
+        window.db.getTeamMembers(userId).then(function(result) {
+            var data = result.data;
+            if (data && data.length > 0) {
+                var total = data.length || 0;
+                var direct = Math.floor(total * 0.6);
+                var indirect = total - direct;
+                document.getElementById('totalMembers').textContent = total;
+                document.getElementById('directMembers').textContent = direct;
+                document.getElementById('indirectMembers').textContent = indirect;
+            }
+        }).catch(function(e) {
+            console.error('Error:', e);
+        });
+    }
+    
+    if (window.db && typeof window.db.getUser === 'function') {
+        window.db.getUser(userId).then(function(result) {
+            var user = result.data;
+            if (user) {
+                var refCode = user.my_referral_code || user.referral_code || '';
+                document.getElementById('referralLink').value = 'https://fastpay-earn.netlify.app/register?ref=' + refCode;
+            }
+        }).catch(function(e) {
+            console.error('Error:', e);
+        });
+    }
+}
+
+function loadTeamMembers() {
+    var userId = localStorage.getItem('userId');
+    var container = document.getElementById('teamMembersList');
+    
+    if (!userId) {
+        container.innerHTML = '<div class="empty-team">No team members yet</div>';
+        return;
+    }
+    
+    if (window.db && typeof window.db.getTeamMembers === 'function') {
+        window.db.getTeamMembers(userId).then(function(result) {
+            var data = result.data;
+            document.getElementById('teamCount').textContent = (data ? data.length : 0) + ' members';
+            
+            if (!data || data.length === 0) {
+                container.innerHTML = '<div class="empty-team">No team members yet. Share your referral link to invite!</div>';
+                return;
+            }
+            
+            var html = '';
+            for (var i = 0; i < data.length; i++) {
+                var member = data[i];
+                var initial = member.name ? escapeHtml(member.name.charAt(0).toUpperCase()) : '?';
+                var safeName = escapeHtml(member.name || 'Member');
+                var joinDate = member.created_at ? new Date(member.created_at).toLocaleDateString() : 'Recently';
+                
+                html += '<div class="team-item">' +
+                    '<div class="member-info">' +
+                    '<div class="member-avatar">' + initial + '</div>' +
+                    '<div><h4>' + safeName + '</h4><p>Joined: ' + joinDate + '</p></div>' +
+                    '</div>' +
+                    '<span class="level direct">Direct</span>' +
+                    '</div>';
+            }
+            
+            container.innerHTML = html;
+        }).catch(function(e) {
+            console.error('Error:', e);
+            container.innerHTML = '<div class="empty-team">Error loading</div>';
+        });
+    }
+}
+
+function copyReferralLink() {
+    var linkInput = document.getElementById('referralLink');
+    linkInput.select();
+    navigator.clipboard.writeText(linkInput.value).then(function() {
+        alert('Link copied!');
+    });
+}
+
+function shareOnTelegram() {
+    var link = document.getElementById('referralLink').value;
+    window.open('https://t.me/share/url?url=' + encodeURIComponent(link), '_blank');
+}
+
+function shareOnWhatsApp() {
+    var link = document.getElementById('referralLink').value;
+    window.open('https://wa.me/?text=' + encodeURIComponent(link), '_blank');
+}
+
+function shareOnFacebook() {
+    var link = document.getElementById('referralLink').value;
+    window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(link), '_blank');
+}
+
+function showQRCode() {
+    var link = document.getElementById('referralLink').value;
+    document.getElementById('qrImage').src = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + encodeURIComponent(link);
+    document.getElementById('qrModal').classList.add('show');
+}
+
+function closeQRModal() {
+    document.getElementById('qrModal').classList.remove('show');
+}
+
+function shareDefault() {
+    var link = document.getElementById('referralLink').value;
+    if (navigator.share) {
+        navigator.share({title: 'Join Fastpay', text: 'Join Fastpay!', url: link});
+    } else {
+        copyReferralLink();
+    }
+}
+</script>
+</body>
+</html>
+

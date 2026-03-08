@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invite & Earn - Fastpay</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+html,body{height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;}
+body{background:#f5f6fa;color:#333;}
+.page-container{max-width:480px;margin:0 auto;background:#fff;min-height:100vh;padding-bottom:86px;}
+.header{background:linear-gradient(135deg,#6C5CE7,#a29bfe);padding:18px 16px;display:flex;gap:10px;align-items:center;position:sticky;top:0;z-index:100;}
+.header a{color:#fff;font-size:20px;text-decoration:none;}
+.header h2{color:#fff;font-size:16px;line-height:1.2;font-weight:700;}
+.content{padding:15px;}
+.card{background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,0.08);padding:16px;margin-bottom:12px;border:1px solid #f1f1ff;}
+.card h3{font-size:14px;margin-bottom:8px;color:#2e2a52;}
+.card p{font-size:12px;color:#6b6b7e;line-height:1.55;}
+.pill-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;}
+.pill{padding:7px 10px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(108,92,231,0.10);color:#6C5CE7;border:1px solid rgba(108,92,231,0.15);}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.stat{border-radius:14px;padding:14px;background:linear-gradient(145deg,#ffffff,#f6f7ff);border:1px solid #eceefe;}
+.stat p{font-size:11px;color:#7a7a90;margin-bottom:6px;}
+.stat h4{font-size:18px;color:#6C5CE7;}
+.stat .sub{font-size:11px;color:#7a7a90;margin-top:2px;}
+.commission{display:grid;grid-template-columns:1fr;gap:10px;margin-top:8px;}
+.rate-card{border-radius:14px;padding:14px;color:#fff;display:flex;justify-content:space-between;align-items:center;}
+.rate-card.direct{background:linear-gradient(135deg,#00B894,#55EFC4);}
+.rate-card.indirect{background:linear-gradient(135deg,#6C5CE7,#a29bfe);}
+.rate-card .left h4{font-size:13px;margin-bottom:3px;}
+.rate-card .left p{font-size:11px;opacity:0.9;}
+.rate-card .rate{font-size:22px;font-weight:800;}
+.link-box{display:flex;gap:8px;align-items:center;background:#f5f6fa;border-radius:12px;padding:10px;border:1px solid #eee;}
+.link-box input{flex:1;border:none;background:transparent;font-size:11px;outline:none;color:#333;}
+.btn-row{display:flex;gap:10px;margin-top:10px;}
+.btn{flex:1;border:none;border-radius:12px;padding:12px;font-weight:700;cursor:pointer;font-size:12px;}
+.btn.primary{background:linear-gradient(135deg,#6C5CE7,#a29bfe);color:#fff;}
+.btn.ghost{background:#fff;color:#6C5CE7;border:1px solid rgba(108,92,231,0.25);}
+.list{margin-top:10px;padding-left:16px;}
+.list li{font-size:12px;color:#5f6072;line-height:1.55;margin-bottom:6px;}
+.example{margin-top:10px;background:rgba(0,184,148,0.08);border:1px solid rgba(0,184,148,0.18);border-radius:12px;padding:12px;}
+.example h4{font-size:13px;color:#007f65;margin-bottom:6px;}
+.calc{font-size:12px;color:#1f4d43;line-height:1.6;}
+.calc b{color:#0f3e35;}
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #eee;z-index:100;}
+.nav-item{text-align:center;color:#888;font-size:11px;text-decoration:none;}
+.nav-item i{font-size:20px;display:block;margin-bottom:3px;}
+.nav-item.active{color:#6C5CE7;}
+.center-btn{background:linear-gradient(135deg,#6C5CE7,#a29bfe);color:#fff;width:45px;height:45px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-top:-20px;}
+</style>
+</head>
+<body>
+<div class="page-container">
+<div class="header">
+<a href="#" onclick="goBack(event)"><i class="fa fa-arrow-left"></i></a>
+<h2>Invite Friends to Earn Extra Rewards</h2>
+</div>
+
+<div class="content">
+<div class="card">
+<h3>2-Level Referral Commission</h3>
+<p>Fastpay offers a 2-level referral commission system where you earn passive income when your invited users complete transactions.</p>
+<div class="pill-row">
+<div class="pill">Direct: Level 1</div>
+<div class="pill">Indirect: Level 2</div>
+<div class="pill">Works on Buy INR</div>
+</div>
+</div>
+
+<div class="card">
+<h3>Commission Structure</h3>
+<p><b>Buy INR</b> commissions are calculated on completed transactions.</p>
+<div class="commission">
+<div class="rate-card direct">
+<div class="left">
+<h4>Direct Rebate</h4>
+<p>When your direct referrals complete transactions</p>
+</div>
+<div class="rate">1%</div>
+</div>
+<div class="rate-card indirect">
+<div class="left">
+<h4>Indirect Rebate</h4>
+<p>When your referrals invite friends who complete transactions</p>
+</div>
+<div class="rate">0.5%</div>
+</div>
+</div>
+<ul class="list">
+<li>Share your invitation link to invite friends.</li>
+<li>When your <b>direct</b> referrals complete transactions, you earn <b>1%</b> commission.</li>
+<li>When your <b>indirect</b> referrals complete transactions, you earn <b>0.5%</b> commission.</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>Your Invitation Link</h3>
+<p>Copy and share your link. New users who register using this link will become your direct sublines.</p>
+<div class="link-box">
+<input id="refLink" type="text" value="Loading..." readonly>
+<button class="btn ghost" style="flex:0 0 auto;padding:10px 12px;" onclick="copyLink()">Copy</button>
+</div>
+<div class="btn-row">
+<button class="btn primary" onclick="shareLink()">Share</button>
+<button class="btn ghost" onclick="openRegister()">Open Register</button>
+</div>
+<p style="margin-top:10px;font-size:11px;color:#7a7a90;">Referral code: <b id="refCode">-</b></p>
+</div>
+
+<div class="card">
+<h3>Referral Statistics</h3>
+<div class="grid-2">
+<div class="stat">
+<p>Direct Referrals</p>
+<h4 id="directCount">0</h4>
+<div class="sub">Level 1 users</div>
+</div>
+<div class="stat">
+<p>Indirect Referrals</p>
+<h4 id="indirectCount">0</h4>
+<div class="sub">Level 2 users</div>
+</div>
+</div>
+<p style="margin-top:10px;font-size:11px;color:#7a7a90;">Total referrals: <b id="totalRef">0</b></p>
+</div>
+
+<div class="card">
+<h3>Referral Earnings</h3>
+<div class="grid-2">
+<div class="stat">
+<p>Direct Earnings</p>
+<h4 id="directEarn">Rs0</h4>
+<div class="sub">1% commission</div>
+</div>
+<div class="stat">
+<p>Indirect Earnings</p>
+<h4 id="indirectEarn">Rs0</h4>
+<div class="sub">0.5% commission</div>
+</div>
+</div>
+<div class="stat" style="margin-top:10px;">
+<p>Total Referral Earnings</p>
+<h4 id="totalEarn">Rs0</h4>
+<div class="sub">All levels</div>
+</div>
+</div>
+
+<div class="card">
+<h3>How to Earn (Example)</h3>
+<p>Here is a simple daily example to understand how passive income grows through your referral network.</p>
+<div class="example">
+<h4>Direct (1%)</h4>
+<div class="calc">
+If you invite <b>10</b> direct sublines and each completes <b>50,000 INR</b> transactions daily:
+<br><b>1%</b> of 50,000 = <b>500 INR</b> from each direct subline
+<br>Total direct earning: 10 x 500 = <b>5,000 INR/day</b>
+</div>
+</div>
+<div class="example">
+<h4>Indirect (0.5%)</h4>
+<div class="calc">
+If those 10 direct users each invite <b>10</b> indirect users (100 indirect total) and they also complete <b>50,000 INR</b> daily:
+<br><b>0.5%</b> of 50,000 = <b>250 INR</b> from each indirect subline
+<br>Total indirect earning: 100 x 250 = <b>25,000 INR/day</b>
+</div>
+</div>
+<div class="example">
+<h4>Network Growth</h4>
+<div class="calc">
+Total passive income in this example:
+<br>Direct (5,000) + Indirect (25,000) = <b>30,000 INR/day</b>
+<br>As your network grows, your passive income can grow without increasing your own transaction volume.
+</div>
+</div>
+</div>
+</div>
+
+<div class="bottom-nav">
+<a href="home.html" class="nav-item"><i class="fa fa-home"></i><span>Home</span></a>
+<a href="order.html" class="nav-item"><i class="fa fa-list"></i><span>Order</span></a>
+<a href="upi.html" class="nav-item center-btn"><i class="fa fa-plus"></i></a>
+<a href="team.html" class="nav-item"><i class="fa fa-users"></i><span>Team</span></a>
+<a href="profile.html" class="nav-item"><i class="fa fa-user"></i><span>My</span></a>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../supabase.js/supabase.js"></script>
+<script src="../js/app.js"></script>
+<script>
+let referralCode = '';
+let referralLink = '';
+
+function goBack(event) {
+    if (event) event.preventDefault();
+    if (window.history && window.history.length > 1) {
+        window.history.back();
+        return;
+    }
+    window.location.href = 'home.html';
+}
+
+function computeRegisterUrl(code) {
+    const base = 'https://fastpay-earn.netlify.app/register';
+    const url = new URL(base);
+    if (code) url.searchParams.set('ref', code);
+    return url.toString();
+}
+
+async function loadReferralData() {
+    await initSupabase();
+    const userId = (typeof getCurrentUserId === 'function') ? getCurrentUserId() : localStorage.getItem('userId');
+    if (!userId) {
+        window.location.href = 'login.html';
+        return;
+    }
+
+    if (window.db && typeof window.db.getUser === 'function') {
+        const me = await window.db.getUser(userId);
+        if (me && me.data) {
+            referralCode = String(me.data.referral_code || '');
+        }
+    }
+
+    document.getElementById('refCode').textContent = referralCode || '-';
+    referralLink = computeRegisterUrl(referralCode);
+    document.getElementById('refLink').value = referralLink;
+
+    if (window.db && typeof window.db.getReferralStats === 'function') {
+        const stats = await window.db.getReferralStats(userId);
+        if (stats && stats.data) {
+            var d = Number(stats.data.direct_count || 0);
+            var i = Number(stats.data.indirect_count || 0);
+            document.getElementById('directCount').textContent = String(d);
+            document.getElementById('indirectCount').textContent = String(i);
+            var t = d + i;
+            var totalEl = document.getElementById('totalRef');
+            if (totalEl) totalEl.textContent = String(t);
+        }
+    }
+
+    if (window.db && typeof window.db.getReferralEarnings === 'function') {
+        const earns = await window.db.getReferralEarnings(userId);
+        if (earns && earns.data) {
+            document.getElementById('directEarn').textContent = 'Rs' + Number(earns.data.direct_amount || 0).toLocaleString();
+            document.getElementById('indirectEarn').textContent = 'Rs' + Number(earns.data.indirect_amount || 0).toLocaleString();
+            document.getElementById('totalEarn').textContent = 'Rs' + Number(earns.data.total_amount || 0).toLocaleString();
+        }
+    }
+}
+
+function copyLink() {
+    const input = document.getElementById('refLink');
+    const text = input ? input.value : referralLink;
+    if (!text) return;
+    navigator.clipboard.writeText(text).then(function() {
+        alert('Invitation link copied.');
+    }).catch(function() {
+        if (input) input.select();
+        alert('Copy failed. Please copy manually.');
+    });
+}
+
+function shareLink() {
+    const text = referralLink || (document.getElementById('refLink') && document.getElementById('refLink').value) || '';
+    if (!text) return;
+    if (navigator.share) {
+        navigator.share({ title: 'Join Fastpay', text: 'Join Fastpay using my invite link:', url: text }).catch(function() {});
+        return;
+    }
+    copyLink();
+}
+
+function openRegister() {
+    const url = referralLink || computeRegisterUrl(referralCode);
+    window.location.href = url;
+}
+
+document.addEventListener('DOMContentLoaded', loadReferralData);
+</script>
+</body>
+</html>

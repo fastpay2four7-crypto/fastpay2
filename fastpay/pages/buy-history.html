@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buy History - Fastpay</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:#f5f6fa;color:#333;}
+.page-container{max-width:480px;margin:auto;min-height:100vh;background:#fff;box-shadow:0 0 20px rgba(0,0,0,0.1);}
+.header{background:linear-gradient(135deg,#6C5CE7,#a29bfe);padding:20px;display:flex;justify-content:space-between;align-items:center;}
+.header h2{color:#fff;font-size:20px;}
+.header a{color:#fff;font-size:20px;}
+.summary-section{padding:15px;}
+.summary-card{background:linear-gradient(135deg,#6C5CE7,#a29bfe);padding:20px;border-radius:12px;color:#fff;margin-bottom:15px;}
+.summary-card h3{font-size:14px;opacity:0.9;margin-bottom:8px;}
+.summary-card .amount{font-size:28px;font-weight:700;}
+.summary-row{display:flex;gap:15px;}
+.summary-box{flex:1;background:#fff;padding:15px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.08);text-align:center;}
+.summary-box p{font-size:12px;color:#888;margin-bottom:5px;}
+.summary-box h4{color:#6C5CE7;font-size:16px;}
+.orders-section{padding:15px;padding-top:0;}
+.section-title{font-size:14px;font-weight:600;color:#333;margin-bottom:12px;}
+.order-card{background:#fff;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,0.08);margin-bottom:12px;overflow:hidden;}
+.order-header{display:flex;justify-content:space-between;align-items:center;padding:12px 15px;background:linear-gradient(135deg,#00cec9,#81ecec);color:#fff;}
+.order-id{font-size:12px;font-weight:600;}
+.order-status{font-size:11px;padding:3px 8px;border-radius:10px;background:#fff;color:#00cec9;font-weight:600;}
+.order-status.completed{background:rgba(0,184,148,0.15);color:#00B894;}
+.order-status.paid{background:rgba(0,184,148,0.15);color:#00B894;}
+.order-status.pending{background:rgba(253,203,110,0.3);color:#f39c12;}
+.order-status.cancelled{background:rgba(255,82,82,0.15);color:#ff5252;}
+.order-details{padding:15px;}
+.order-row{display:flex;justify-content:space-between;margin-bottom:8px;}
+.order-row:last-child{margin-bottom:0;}
+.order-label{font-size:13px;color:#888;}
+.order-value{font-size:13px;font-weight:600;}
+.empty-state{text-align:center;padding:50px 20px;}
+.empty-state i{font-size:60px;color:#ddd;margin-bottom:15px;}
+.empty-state h3{font-size:18px;color:#333;margin-bottom:8px;}
+.empty-state p{font-size:14px;color:#888;}
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #eee;}
+.nav-item{text-align:center;color:#888;font-size:11px;text-decoration:none;}
+.nav-item i{font-size:20px;display:block;margin-bottom:3px;}
+.nav-item.active{color:#6C5CE7;}
+.center-btn{background:#6C5CE7;color:#fff;width:45px;height:45px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-top:-20px;}
+</style>
+</head>
+<body>
+<div class="page-container">
+<div class="header">
+<a href="profile.html"><i class="fa fa-arrow-left"></i></a>
+<h2>Buy History</h2>
+<div></div>
+</div>
+<div class="summary-section">
+<div class="summary-card">
+<h3>Total Buy Amount</h3>
+<div class="amount" id="totalBuyAmount">₹0</div>
+</div>
+<div class="summary-row">
+<div class="summary-box">
+<p>Orders</p>
+<h4 id="totalOrders">0</h4>
+</div>
+<div class="summary-box">
+<p>Total Spent</p>
+<h4 id="totalSpent">₹0</h4>
+</div>
+</div>
+</div>
+<div class="orders-section">
+<div class="section-title">Buy Orders</div>
+<div id="ordersList">
+<div style="text-align:center;padding:30px;color:#888;">Loading...</div>
+</div>
+</div>
+</div>
+<div class="bottom-nav">
+<a href="home.html" class="nav-item"><i class="fa fa-home"></i><span>Home</span></a>
+<a href="order.html" class="nav-item"><i class="fa fa-list"></i><span>Order</span></a>
+<a href="upi.html" class="nav-item center-btn"><i class="fa fa-plus"></i></a>
+<a href="team.html" class="nav-item"><i class="fa fa-users"></i><span>Team</span></a>
+<a href="profile.html" class="nav-item active"><i class="fa fa-user"></i><span>My</span></a>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../supabase.js/supabase.js"></script>
+<script src="../js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async function() {
+    await initSupabase();
+    loadBuyOrders();
+});
+
+async function loadBuyOrders() {
+    const userId = localStorage.getItem('userId');
+    
+    if (!userId) {
+        document.getElementById('ordersList').innerHTML = '<p style="color:#888;text-align:center;padding:30px;">Please login first</p>';
+        return;
+    }
+    
+    try {
+        if (window.db && typeof window.db.getOrdersByType === 'function') {
+            const { data: orders, error } = await window.db.getOrdersByType('buy', userId);
+            
+            if (error) {
+                console.error('Error loading orders:', error);
+                document.getElementById('ordersList').innerHTML = '<p style="color:#ff5252;text-align:center;padding:30px;">Error loading orders</p>';
+                return;
+            }
+            
+            if (!orders || orders.length === 0) {
+                document.getElementById('ordersList').innerHTML = `
+                <div class="empty-state">
+                    <i class="fa fa-shopping-cart"></i>
+                    <h3>No Buy Orders</h3>
+                    <p>You haven't placed any buy orders yet</p>
+                </div>`;
+                return;
+            }
+            
+            // Update summary
+            const total = orders.length;
+            const completed = orders.filter(o => (o.status || '').toLowerCase() === 'paid');
+            const totalAmount = completed.reduce((sum, o) => sum + o.amount, 0);
+            
+            document.getElementById('totalOrders').textContent = total;
+            document.getElementById('totalSpent').textContent = '₹' + totalAmount.toLocaleString();
+            document.getElementById('totalBuyAmount').textContent = '₹' + totalAmount.toLocaleString();
+            
+            // Render orders
+            let html = '';
+            orders.forEach(order => {
+                const orderDate = new Date(order.created_at);
+                const dateStr = orderDate.toLocaleDateString();
+                const timeStr = orderDate.toLocaleTimeString();
+                const rawStatus = String(order.status || 'pending').toLowerCase();
+                const showStatus = rawStatus === 'pending_verification' ? 'pending' : rawStatus;
+                const labelStatus = showStatus.charAt(0).toUpperCase() + showStatus.slice(1);
+                 
+                html += `
+                <div class="order-card">
+                    <div class="order-header">
+                        <div class="order-id">#${order.id}</div>
+                        <div class="order-status ${showStatus}">${labelStatus}</div>
+                    </div>
+                    <div class="order-details">
+                        <div class="order-row">
+                            <span class="order-label">Amount</span>
+                            <span class="order-value" style="color:#6C5CE7;font-weight:700;font-size:16px;">₹${parseFloat(order.amount || 0).toLocaleString()}</span>
+                        </div>
+                        <div class="order-row">
+                            <span class="order-label">Date</span>
+                            <span class="order-value">${dateStr}</span>
+                        </div>
+                        <div class="order-row">
+                            <span class="order-label">Bonus Earned</span>
+                            <span class="order-value" style="color:#00B894;">₹${parseFloat(order.reward || 0).toLocaleString()}</span>
+                        </div>
+                    </div>
+                </div>`;
+            });
+            
+            document.getElementById('ordersList').innerHTML = html;
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        document.getElementById('ordersList').innerHTML = '<p style="color:#ff5252;text-align:center;padding:30px;">Error loading orders</p>';
+    }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notifications - Fastpay</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#f5f6fa;
+color:#333;
+}
+
+.page-container{
+max-width:480px;
+margin:auto;
+min-height:100vh;
+background:#fff;
+box-shadow:0 0 20px rgba(0,0,0,0.1);
+}
+
+/* HEADER */
+
+.header{
+background:linear-gradient(135deg,#6C5CE7,#a29bfe);
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.header h2{
+color:#fff;
+font-size:20px;
+}
+
+.header a{
+color:#fff;
+font-size:20px;
+}
+
+/* NOTIFICATIONS */
+
+.notifications-section{
+padding:15px;
+padding-bottom:80px;
+}
+
+.notification-item{
+display:flex;
+gap:12px;
+padding:15px;
+background:#fff;
+border-radius:12px;
+box-shadow:0 2px 10px rgba(0,0,0,0.08);
+margin-bottom:10px;
+cursor:pointer;
+transition:transform 0.3s;
+}
+
+.notification-item:hover{
+transform:translateX(5px);
+}
+
+.notification-item.unread{
+background:rgba(108,92,231,0.05);
+border-left:4px solid #6C5CE7;
+}
+
+.notification-icon{
+width:45px;
+height:45px;
+border-radius:12px;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-shrink:0;
+}
+
+.notification-icon.payment{
+background:rgba(0,184,148,0.15);
+color:#00B894;
+}
+
+.notification-icon.order{
+background:rgba(108,92,231,0.15);
+color:#6C5CE7;
+}
+
+.notification-icon.reward{
+background:rgba(253,203,110,0.3);
+color:#f39c12;
+}
+
+.notification-icon.alert{
+background:rgba(255,82,82,0.15);
+color:#ff5252;
+}
+
+.notification-icon.team{
+background:rgba(0,206,201,0.15);
+color:#00cec9;
+}
+
+.notification-icon i{
+font-size:20px;
+}
+
+.notification-content{
+flex:1;
+}
+
+.notification-content h4{
+font-size:14px;
+color:#333;
+margin-bottom:4px;
+}
+
+.notification-content p{
+font-size:12px;
+color:#666;
+line-height:1.5;
+}
+
+.notification-time{
+font-size:11px;
+color:#888;
+margin-top:6px;
+}
+
+.notification-badge{
+background:#ff5252;
+color:#fff;
+font-size:10px;
+padding:2px 6px;
+border-radius:10px;
+float:right;
+}
+
+/* EMPTY STATE */
+
+.empty-state{
+text-align:center;
+padding:50px 20px;
+}
+
+.empty-state i{
+font-size:60px;
+color:#ddd;
+margin-bottom:15px;
+}
+
+.empty-state h3{
+font-size:18px;
+color:#333;
+margin-bottom:8px;
+}
+
+.empty-state p{
+font-size:14px;
+color:#888;
+}
+
+/* CLEAR BUTTON */
+
+.clear-section{
+padding:15px;
+padding-top:0;
+}
+
+.clear-btn{
+width:100%;
+background:transparent;
+color:#ff5252;
+border:1px solid #ff5252;
+padding:12px;
+border-radius:25px;
+font-weight:600;
+cursor:pointer;
+transition:all 0.3s;
+}
+
+.clear-btn:hover{
+background:#ff5252;
+color:#fff;
+}
+
+/* NAVBAR */
+
+.bottom-nav{
+position:fixed;
+bottom:0;
+left:50%;
+transform:translateX(-50%);
+width:100%;
+max-width:480px;
+background:#fff;
+display:flex;
+justify-content:space-around;
+padding:12px 0;
+border-top:1px solid #eee;
+}
+
+.nav-item{
+text-align:center;
+color:#888;
+font-size:11px;
+text-decoration:none;
+}
+
+.nav-item i{
+font-size:20px;
+display:block;
+margin-bottom:3px;
+}
+
+.nav-item.active{
+color:#6C5CE7;
+}
+
+.center-btn{
+background:linear-gradient(135deg,#6C5CE7,#a29bfe);
+color:#fff;
+width:45px;
+height:45px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+margin-top:-20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="page-container">
+
+<!-- HEADER -->
+
+<div class="header">
+<a href="home.html"><i class="fa fa-arrow-left"></i></a>
+<h2>Notifications</h2>
+<button style="background:none;border:none;color:#fff;font-size:16px;cursor:pointer;" onclick="markAllRead()">
+<i class="fa fa-check-double"></i>
+</button>
+</div>
+
+<!-- NOTIFICATIONS -->
+
+<div class="notifications-section" id="notificationsList">
+<!-- Notifications will be loaded from Supabase -->
+</div>
+
+<!-- CLEAR BUTTON -->
+
+<div class="clear-section">
+<button class="clear-btn" onclick="clearAllNotifications()">
+<i class="fa fa-trash"></i> Clear All
+</button>
+</div>
+
+</div>
+
+<!-- NAV -->
+
+<div class="bottom-nav">
+
+<a href="home.html" class="nav-item">
+<i class="fa fa-home"></i>
+<span>Home</span>
+</a>
+
+<a href="order.html" class="nav-item">
+<i class="fa fa-list"></i>
+<span>Order</span>
+</a>
+
+<a href="upi.html" class="nav-item center-btn">
+<i class="fa fa-plus"></i>
+</a>
+
+<a href="team.html" class="nav-item">
+<i class="fa fa-users"></i>
+<span>Team</span>
+</a>
+
+<a href="profile.html" class="nav-item active">
+<i class="fa fa-user"></i>
+<span>My</span>
+</a>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../supabase.js/supabase.js"></script>
+<script src="../js/app.js"></script>
+
+<script>
+
+// Load notifications on page load
+document.addEventListener('DOMContentLoaded', async function() {
+    await initSupabase();
+    loadNotifications();
+});
+
+// Load notifications from Supabase
+async function loadNotifications() {
+    const container = document.getElementById('notificationsList');
+    const userId = localStorage.getItem('userId');
+    
+    if (!userId) {
+        container.innerHTML = '<div class="empty-state"><i class="fa fa-bell-slash"></i><h3>No Notifications</h3><p>Please login to see notifications</p></div>';
+        return;
+    }
+    
+    try {
+        // Get orders for notifications
+        if (window.db && typeof window.db.getOrders === 'function') {
+            const { data, error } = await window.db.getOrders(userId);
+            
+            if (error) {
+                console.error('Error loading notifications:', error);
+                container.innerHTML = '<div class="empty-state"><i class="fa fa-exclamation-circle"></i><h3>Error loading notifications</h3></div>';
+                return;
+            }
+            
+            if (!data || data.length === 0) {
+                container.innerHTML = '<div class="empty-state"><i class="fa fa-bell-slash"></i><h3>No Notifications</h3><p>You\'re all caught up!</p></div>';
+                return;
+            }
+            
+            // Sort orders by date (newest first)
+            const sortedOrders = data.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+            
+            // Convert orders to notifications
+            const notifications = sortedOrders.map(order => ({
+                id: order.id,
+                type: String(order.status || '').toLowerCase() === 'paid' ? 'order' : 'payment',
+                icon: String(order.status || '').toLowerCase() === 'paid' ? 'fa-check-circle' : 'fa-shopping-cart',
+                title: String(order.status || '').toLowerCase() === 'paid' ? 'Order Paid' : 'Order Update',
+                message: String(order.status || '').toLowerCase() === 'paid' 
+                    ? `Your order for Rs${order.amount} has been paid successfully!`
+                    : `Your order for Rs${order.amount} is ${order.status}.`,
+                time: new Date(order.created_at).toLocaleString(),
+                unread: false
+            }));
+            
+            renderNotifications(notifications);
+        } else {
+            container.innerHTML = '<div class="empty-state"><i class="fa fa-exclamation-circle"></i><h3>Server connection error</h3></div>';
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        container.innerHTML = '<div class="empty-state"><i class="fa fa-exclamation-circle"></i><h3>Error loading notifications</h3></div>';
+    }
+}
+
+// Render notifications
+function renderNotifications(notifications) {
+    const container = document.getElementById('notificationsList');
+    
+    if (notifications.length === 0) {
+        container.innerHTML = `
+        <div class="empty-state">
+            <i class="fa fa-bell-slash"></i>
+            <h3>No Notifications</h3>
+            <p>You're all caught up!</p>
+        </div>
+        `;
+        return;
+    }
+    
+    let html = '';
+    notifications.forEach(notif => {
+        html += `
+        <div class="notification-item ${notif.unread ? 'unread' : ''}" onclick="handleNotification('${notif.id}')">
+            <div class="notification-icon ${notif.type}">
+                <i class="fa ${notif.icon}"></i>
+            </div>
+            <div class="notification-content">
+                <h4>${notif.title} ${notif.unread ? '<span class="notification-badge">NEW</span>' : ''}</h4>
+                <p>${notif.message}</p>
+                <span class="notification-time"><i class="fa fa-clock"></i> ${notif.time}</span>
+            </div>
+        </div>
+        `;
+    });
+    
+    container.innerHTML = html;
+}
+
+// Handle notification click
+function handleNotification(id) {
+    // Can navigate to order details
+    window.location.href = 'all-orders.html';
+}
+
+// Mark all as read
+function markAllRead() {
+    alert('All notifications marked as read!');
+}
+
+// Clear all notifications
+function clearAllNotifications() {
+    if (confirm('Are you sure you want to clear all notifications?')) {
+        document.getElementById('notificationsList').innerHTML = '<div class="empty-state"><i class="fa fa-bell-slash"></i><h3>No Notifications</h3><p>You\'re all caught up!</p></div>';
+    }
+}
+
+</script>
+
+</body>
+</html>
+
+
+

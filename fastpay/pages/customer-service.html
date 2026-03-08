@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customer Service - Fastpay</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#f5f6fa;
+color:#333;
+}
+
+.page-container{
+max-width:480px;
+margin:auto;
+min-height:100vh;
+background:#fff;
+box-shadow:0 0 20px rgba(0,0,0,0.1);
+}
+
+/* HEADER */
+
+.header{
+background:linear-gradient(135deg,#6C5CE7,#a29bfe);
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.header h2{
+color:#fff;
+font-size:20px;
+}
+
+.header a{
+color:#fff;
+font-size:20px;
+}
+
+/* CONTENT */
+
+.content{
+padding:20px;
+padding-bottom:80px;
+}
+
+.page-title{
+font-size:16px;
+color:#888;
+margin-bottom:20px;
+font-weight:500;
+}
+
+/* SUPPORT CARDS */
+
+.support-card{
+background:#fff;
+border-radius:16px;
+box-shadow:0 4px 20px rgba(0,0,0,0.08);
+margin-bottom:15px;
+overflow:hidden;
+cursor:pointer;
+transition:transform 0.3s, box-shadow 0.3s;
+}
+
+.support-card:hover{
+transform:translateY(-3px);
+box-shadow:0 8px 25px rgba(108,92,231,0.15);
+}
+
+.card-content{
+display:flex;
+align-items:center;
+padding:18px;
+}
+
+.icon-wrapper{
+width:55px;
+height:55px;
+border-radius:14px;
+background:linear-gradient(135deg,#6C5CE7,#a29bfe);
+display:flex;
+align-items:center;
+justify-content:center;
+margin-right:15px;
+flex-shrink:0;
+}
+
+.icon-wrapper i{
+font-size:24px;
+color:#fff;
+}
+
+.icon-wrapper img{
+width:100%;
+height:100%;
+object-fit:contain;
+border-radius:12px;
+}
+
+.info{
+flex:1;
+}
+
+.info h3{
+font-size:16px;
+color:#333;
+margin-bottom:4px;
+}
+
+.info p{
+font-size:12px;
+color:#888;
+line-height:1.5;
+}
+
+.support-btn{
+width:45px;
+height:45px;
+border-radius:50%;
+background:linear-gradient(135deg,#6C5CE7,#a29bfe);
+display:flex;
+align-items:center;
+justify-content:center;
+flex-shrink:0;
+}
+
+.support-btn i{
+font-size:18px;
+color:#fff;
+}
+
+/* TG ROBOT SPECIAL */
+
+.support-card.tg-robot .icon-wrapper{
+background:linear-gradient(135deg,#0088cc,#00aaff);
+}
+
+.tg-hint{
+background:rgba(0,136,204,0.1);
+padding:10px 15px;
+display:flex;
+align-items:center;
+gap:8px;
+font-size:11px;
+color:#0088cc;
+}
+
+.tg-hint i{
+font-size:14px;
+}
+
+/* FAQ SECTION */
+
+.faq-section{
+margin-top:25px;
+}
+
+.faq-title{
+font-size:16px;
+font-weight:600;
+color:#333;
+margin-bottom:15px;
+display:flex;
+align-items:center;
+gap:8px;
+}
+
+.faq-title i{
+color:#6C5CE7;
+}
+
+.faq-item{
+background:#fff;
+border-radius:12px;
+box-shadow:0 2px 10px rgba(0,0,0,0.08);
+margin-bottom:10px;
+overflow:hidden;
+}
+
+.faq-question{
+padding:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+cursor:pointer;
+}
+
+.faq-question h4{
+font-size:14px;
+color:#333;
+}
+
+.faq-question i{
+color:#888;
+transition:transform 0.3s;
+}
+
+.faq-item.active .faq-question i{
+transform:rotate(180deg);
+}
+
+.faq-answer{
+display:none;
+padding:0 15px 15px;
+}
+
+.faq-item.active .faq-answer{
+display:block;
+}
+
+.faq-answer p{
+font-size:13px;
+color:#666;
+line-height:1.6;
+}
+
+/* CONTACT INFO */
+
+.contact-info{
+background:linear-gradient(135deg,rgba(108,92,231,0.1),rgba(162,155,254,0.05));
+border-radius:12px;
+padding:20px;
+margin-top:25px;
+text-align:center;
+}
+
+.contact-info h3{
+font-size:16px;
+color:#333;
+margin-bottom:10px;
+}
+
+.contact-info p{
+font-size:13px;
+color:#666;
+margin-bottom:15px;
+}
+
+.contact-info .email{
+color:#6C5CE7;
+font-weight:600;
+}
+
+/* NAVBAR */
+
+.bottom-nav{
+position:fixed;
+bottom:0;
+left:50%;
+transform:translateX(-50%);
+width:100%;
+max-width:480px;
+background:#fff;
+display:flex;
+justify-content:space-around;
+padding:12px 0;
+border-top:1px solid #eee;
+}
+
+.nav-item{
+text-align:center;
+color:#888;
+font-size:11px;
+text-decoration:none;
+}
+
+.nav-item i{
+font-size:20px;
+display:block;
+margin-bottom:3px;
+}
+
+.nav-item.active{
+color:#6C5CE7;
+}
+
+.center-btn{
+background:linear-gradient(135deg,#6C5CE7,#a29bfe);
+color:#fff;
+width:45px;
+height:45px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+margin-top:-20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="page-container">
+
+<!-- HEADER -->
+
+<div class="header">
+<a href="profile.html"><i class="fa fa-arrow-left"></i></a>
+<h2>Customer Service</h2>
+<div></div>
+</div>
+
+<!-- CONTENT -->
+
+<div class="content">
+
+<div class="page-title">How can we help you today?</div>
+
+<!-- CUSTOMER SUPPORT OPTION -->
+
+<div class="support-card" onclick="openTelegram('customer')">
+<div class="card-content">
+<div class="icon-wrapper">
+<i class="fa fa-user"></i>
+</div>
+<div class="info">
+<h3>Customer Support</h3>
+<p>Chat with our support team for instant help</p>
+</div>
+<div class="support-btn">
+<i class="fa fa-headset"></i>
+</div>
+</div>
+</div>
+
+<!-- CHANNEL SUPPORT OPTION -->
+
+<div class="support-card" onclick="openTelegram('channel')">
+<div class="card-content">
+<div class="icon-wrapper">
+<i class="fa fa-tv"></i>
+</div>
+<div class="info">
+<h3>Official Channel</h3>
+<p>Join our channel for latest updates and news</p>
+</div>
+<div class="support-btn">
+<i class="fa fa-bell"></i>
+</div>
+</div>
+</div>
+
+<!-- TG ROBOT SUPPORT OPTION -->
+
+<div class="support-card tg-robot" onclick="openTelegram('robot')">
+<div class="card-content">
+<div class="icon-wrapper">
+<i class="fa fa-robot"></i>
+</div>
+<div class="info">
+<h3>TG Robot</h3>
+<p>Automated bot for quick responses</p>
+</div>
+<div class="support-btn">
+<i class="fa fa-paper-plane"></i>
+</div>
+</div>
+<div class="tg-hint">
+<i class="fa fa-info-circle"></i>
+Click to copy this bind message
+</div>
+</div>
+
+<!-- FAQ SECTION -->
+
+<div class="faq-section">
+
+<div class="faq-title">
+<i class="fa fa-question-circle"></i>
+Frequently Asked Questions
+</div>
+
+<div class="faq-item">
+<div class="faq-question" onclick="toggleFaq(this)">
+<h4>How to add UPI account?</h4>
+<i class="fa fa-chevron-down"></i>
+</div>
+<div class="faq-answer">
+<p>Go to UPI page and click "Add UPI Account". Select your provider, enter UPI ID, and optionally upload QR code.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question" onclick="toggleFaq(this)">
+<h4>How to place an order?</h4>
+<i class="fa fa-chevron-down"></i>
+</div>
+<div class="faq-answer">
+<p>Go to Orders page, select INR or USDT, choose an order, and click Buy. Complete the payment to earn rewards.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question" onclick="toggleFaq(this)">
+<h4>When will I get my commission?</h4>
+<i class="fa fa-chevron-down"></i>
+</div>
+<div class="faq-answer">
+<p>Commissions are credited to your wallet immediately after order completion. You can withdraw anytime above ₹100.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question" onclick="toggleFaq(this)">
+<h4>How to invite friends?</h4>
+<i class="fa fa-chevron-down"></i>
+</div>
+<div class="faq-answer">
+<p>Go to Team page and share your referral link. You'll earn 1% on direct referrals and 0.5% on indirect.</p>
+</div>
+</div>
+
+</div>
+
+<!-- CONTACT INFO -->
+
+<div class="contact-info">
+<h3>Need More Help?</h3>
+<p>Email us at</p>
+<p class="email">support@fastpay.app</p>
+</div>
+
+</div>
+
+<!-- NAV -->
+
+<div class="bottom-nav">
+
+<a href="home.html" class="nav-item">
+<i class="fa fa-home"></i>
+<span>Home</span>
+</a>
+
+<a href="order.html" class="nav-item">
+<i class="fa fa-list"></i>
+<span>Order</span>
+</a>
+
+<a href="upi.html" class="nav-item center-btn">
+<i class="fa fa-plus"></i>
+</a>
+
+<a href="team.html" class="nav-item">
+<i class="fa fa-users"></i>
+<span>Team</span>
+</a>
+
+<a href="profile.html" class="nav-item active">
+<i class="fa fa-user"></i>
+<span>My</span>
+</a>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../supabase.js/supabase.js"></script>
+<script src="../js/app.js"></script>
+
+<script>
+
+// Telegram links - Configure these
+const telegramLinks = {
+    customer: 'https://t.me/Fastpay_adminn', // Replace with actual link
+    channel: 'https://t.me/Earn_fast_pay', // Replace with actual link
+    robot: 'https://t.me/fastpay_2bot' // Replace with actual link
+};
+
+// Bind message for TG Robot
+const bindMessage = 'Hello, I want to bind my account to Fastpay bot. My ID: ';
+
+// Open Telegram link
+function openTelegram(type) {
+    const link = telegramLinks[type];
+    
+    if (type === 'robot') {
+        // Copy bind message first
+        navigator.clipboard.writeText(bindMessage + Date.now()).then(() => {
+            // Open Telegram
+            window.open(link, '_blank');
+            alert('Bind message copied! Paste it in the Telegram bot.');
+        }).catch(() => {
+            // If clipboard fails, just open link
+            window.open(link, '_blank');
+        });
+    } else {
+        // Open Telegram directly
+        window.open(link, '_blank');
+    }
+}
+
+// Toggle FAQ
+function toggleFaq(element) {
+    const faqItem = element.parentElement;
+    faqItem.classList.toggle('active');
+}
+
+</script>
+
+</body>
+</html>

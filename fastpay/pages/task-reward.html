@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Reward - Fastpay</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#f5f6fa;
+      --card:#ffffff;
+      --text:#23203f;
+      --muted:#6b6b7e;
+      --border:#eceefe;
+      --brand1:#6C5CE7;
+      --brand2:#a29bfe;
+      --good:#00B894;
+      --warn:#fdcb6e;
+      --bad:#ff5252;
+      --shadow: 0 12px 26px rgba(108,92,231,0.12);
+    }
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+    body{background:var(--bg);color:var(--text);}
+    .page{max-width:480px;margin:0 auto;min-height:100vh;background:#fff;}
+    .header{
+      background:linear-gradient(135deg,var(--brand1),var(--brand2));
+      padding:18px 16px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      position:sticky;
+      top:0;
+      z-index:10;
+    }
+    .header .back{
+      width:40px;height:40px;border-radius:12px;
+      display:flex;align-items:center;justify-content:center;
+      color:#fff;text-decoration:none;
+      background:rgba(255,255,255,0.16);
+      border:1px solid rgba(255,255,255,0.22);
+    }
+    .header h1{font-size:16px;color:#fff;line-height:1.2;}
+    .wrap{padding:14px 14px 90px;}
+
+    .summary{
+      background:linear-gradient(145deg,#ffffff,#f6f7ff);
+      border:1px solid var(--border);
+      border-radius:16px;
+      box-shadow:var(--shadow);
+      padding:14px;
+      display:flex;
+      gap:10px;
+      justify-content:space-between;
+      align-items:flex-start;
+      margin-bottom:12px;
+    }
+    .metric{flex:1;min-width:0;}
+    .metric .k{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:0.2px;}
+    .metric .v{margin-top:4px;font-size:16px;font-weight:800;color:var(--brand1);}
+    .metric .v.dim{color:#2e2a52;}
+
+    .section{
+      margin-top:12px;
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:16px;
+      box-shadow:0 10px 22px rgba(0,0,0,0.06);
+      overflow:hidden;
+    }
+    .section-head{
+      padding:14px 14px 10px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .section-head h2{
+      font-size:14px;
+      color:#2e2a52;
+      font-weight:800;
+    }
+    .section-head p{
+      margin-top:2px;
+      font-size:11px;
+      color:var(--muted);
+      line-height:1.4;
+    }
+    .section-head .sub{display:flex;flex-direction:column;min-width:0;}
+    .refresh{
+      width:40px;height:40px;border-radius:12px;
+      border:1px solid rgba(108,92,231,0.22);
+      background:#fff;
+      color:var(--brand1);
+      display:flex;align-items:center;justify-content:center;
+      cursor:pointer;
+    }
+    .tasks{padding:0 12px 12px;}
+    .task{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      padding:12px;
+      border:1px solid var(--border);
+      border-radius:14px;
+      background:linear-gradient(145deg,#ffffff,#fbfbff);
+      box-shadow:0 10px 18px rgba(108,92,231,0.06);
+      margin-top:10px;
+    }
+    .ico{
+      width:44px;height:44px;border-radius:14px;
+      display:flex;align-items:center;justify-content:center;
+      color:#fff;
+      background:linear-gradient(135deg,var(--brand1),var(--brand2));
+      flex:0 0 auto;
+    }
+    .tinfo{flex:1;min-width:0;}
+    .tinfo .title{font-size:13px;font-weight:800;color:#2e2a52;}
+    .tinfo .desc{margin-top:3px;font-size:11px;color:var(--muted);line-height:1.35;}
+    .reward{
+      margin-top:8px;
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:11px;
+      font-weight:800;
+      background:rgba(0,184,148,0.12);
+      color:var(--good);
+      border:1px solid rgba(0,184,148,0.18);
+      white-space:nowrap;
+    }
+    .status{
+      flex:0 0 auto;
+      border:none;
+      padding:9px 12px;
+      border-radius:999px;
+      font-size:11px;
+      font-weight:900;
+      cursor:not-allowed;
+    }
+    .status.locked{background:rgba(99,110,114,0.10);color:#636e72;}
+    .status.unlocked{background:rgba(253,203,110,0.18);color:#8a6a00;}
+    .status.processing{background:rgba(108,92,231,0.14);color:var(--brand1);}
+    .status.completed{background:rgba(0,184,148,0.14);color:var(--good);}
+
+    .tx{
+      padding:10px 12px 12px;
+      border-top:1px solid #f0f0ff;
+    }
+    .tx h3{font-size:13px;font-weight:900;color:#2e2a52;margin-bottom:8px;}
+    .tx-list{display:flex;flex-direction:column;gap:8px;}
+    .tx-item{
+      display:flex;gap:10px;align-items:flex-start;
+      padding:10px 10px;
+      border:1px solid var(--border);
+      border-radius:14px;
+      background:#fff;
+    }
+    .tx-ico{
+      width:36px;height:36px;border-radius:12px;
+      display:flex;align-items:center;justify-content:center;
+      background:rgba(108,92,231,0.10);
+      color:var(--brand1);
+      flex:0 0 auto;
+    }
+    .tx-main{flex:1;min-width:0;}
+    .tx-main .l1{display:flex;justify-content:space-between;gap:10px;}
+    .tx-main .name{font-size:12px;font-weight:900;color:#2e2a52;}
+    .tx-main .amt{font-size:12px;font-weight:900;color:#2e2a52;white-space:nowrap;}
+    .tx-main .meta{margin-top:2px;font-size:10px;color:var(--muted);}
+
+    .notice{
+      margin-top:12px;
+      padding:12px 14px;
+      border-radius:16px;
+      border:1px solid rgba(108,92,231,0.18);
+      background:linear-gradient(145deg,#ffffff,#f6f7ff);
+      box-shadow:var(--shadow);
+      font-size:11px;
+      color:var(--muted);
+      line-height:1.55;
+    }
+    .notice strong{color:#2e2a52;}
+
+    .error{
+      margin:12px 0 0;
+      padding:12px 14px;
+      border-radius:16px;
+      border:1px solid rgba(255,82,82,0.25);
+      background:rgba(255,82,82,0.08);
+      color:#a82828;
+      font-size:12px;
+      line-height:1.45;
+      display:none;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <div class="header">
+      <a class="back" href="home.html" aria-label="Back"><i class="fa fa-arrow-left"></i></a>
+      <h1>Task Reward</h1>
+    </div>
+
+    <div class="wrap">
+      <div class="summary" aria-live="polite">
+        <div class="metric">
+          <div class="k">Wallet Balance</div>
+          <div class="v dim" id="walletValue"></div>
+        </div>
+        <div class="metric">
+          <div class="k">Today's Profit</div>
+          <div class="v" id="todayProfitValue"></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-head">
+          <div class="sub">
+            <h2>Recharge Bonus Tasks</h2>
+            <p>Bonuses are credited automatically after your recharge matches a task condition.</p>
+          </div>
+          <button class="refresh" id="refreshBtn" aria-label="Refresh"><i class="fa fa-rotate"></i></button>
+        </div>
+
+        <div class="tasks" id="tasks"></div>
+
+        <div class="tx">
+          <h3>Transaction History</h3>
+          <div class="tx-list" id="txList"></div>
+        </div>
+      </div>
+
+      <div class="notice">
+        <strong>Auto-completion only:</strong> these tasks cannot be manually marked as completed.
+        When Supabase shows a matching paid recharge, the bonus is automatically credited to your wallet and recorded in transaction history.
+      </div>
+
+      <div class="error" id="errorBox"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../supabase.js/supabase.js"></script>
+  <script src="../js/app.js"></script>
+
+  <script>
+    const TASKS = [
+      { key: "first_recharge_5000", title: "First Recharge ₹5,000", required: 5000, bonus: 100, icon: "fa-bolt" },
+      { key: "recharge_10000", title: "Recharge ₹10,000", required: 10000, bonus: 80, icon: "fa-coins" },
+      { key: "recharge_15000", title: "Recharge ₹15,000", required: 15000, bonus: 180, icon: "fa-gift" },
+      { key: "recharge_20000", title: "Recharge ₹20,000", required: 20000, bonus: 300, icon: "fa-trophy" }
+    ];
+
+    function fmtRs(amount) {
+      const n = Number(amount);
+      const v = Number.isFinite(n) ? n : 0;
+      return "Rs" + v.toLocaleString();
+    }
+
+    function setError(msg) {
+      const box = document.getElementById("errorBox");
+      if (!box) return;
+      if (!msg) { box.style.display = "none"; box.textContent = ""; return; }
+      box.style.display = "block";
+      box.textContent = String(msg);
+    }
+
+    function renderTasks(state) {
+      const host = document.getElementById("tasks");
+      if (!host) return;
+
+      const html = TASKS.map((t) => {
+        const s = state[t.key] || { status: "locked" };
+        const statusText =
+          s.status === "completed" ? "Completed" :
+          s.status === "processing" ? "Processing" :
+          s.status === "unlocked" ? "Unlocked" : "Locked";
+
+        const desc =
+          t.key === "first_recharge_5000"
+            ? "Complete your first paid wallet recharge of ₹5,000 or more."
+            : ("Complete a paid wallet recharge of exactly ₹" + t.required.toLocaleString() + ".");
+
+        return (
+          '<div class="task">' +
+            '<div class="ico"><i class="fa ' + t.icon + '"></i></div>' +
+            '<div class="tinfo">' +
+              '<div class="title">' + escapeHtml(t.title) + '</div>' +
+              '<div class="desc">' + escapeHtml(desc) + '</div>' +
+              '<div class="reward"><i class="fa fa-circle-check"></i> Bonus ' + escapeHtml(fmtRs(t.bonus)) + '</div>' +
+            '</div>' +
+            '<button class="status ' + escapeHtml(s.status) + '" disabled>' + escapeHtml(statusText) + '</button>' +
+          '</div>'
+        );
+      }).join("");
+
+      host.innerHTML = html;
+    }
+
+    function iconForTx(type) {
+      const t = String(type || "").toLowerCase();
+      if (t === "recharge_bonus") return "fa-gift";
+      if (t === "deposit") return "fa-arrow-down";
+      if (t === "withdraw") return "fa-arrow-up";
+      if (t === "order_payment") return "fa-bag-shopping";
+      return "fa-receipt";
+    }
+
+    function labelForTx(row) {
+      const t = String(row && row.type || "").toLowerCase();
+      if (t === "recharge_bonus") return "Recharge Bonus";
+      if (t === "deposit") return "Wallet Recharge";
+      if (t === "withdraw") return "Withdrawal";
+      if (t === "order_payment") return "Order Credit";
+      return (row && row.type) ? String(row.type) : "Transaction";
+    }
+
+    function renderTx(list) {
+      const host = document.getElementById("txList");
+      if (!host) return;
+      const rows = Array.isArray(list) ? list.slice(0, 10) : [];
+      if (rows.length === 0) {
+        host.innerHTML = '<div style="color:#6b6b7e;font-size:12px;line-height:1.6;padding:4px 2px;">No transactions found.</div>';
+        return;
+      }
+      host.innerHTML = rows.map((row) => {
+        const name = labelForTx(row);
+        const amt = fmtRs(row.amount);
+        const dt = row.created_at ? new Date(row.created_at) : null;
+        const meta = dt ? dt.toLocaleString() : "";
+        return (
+          '<div class="tx-item">' +
+            '<div class="tx-ico"><i class="fa ' + iconForTx(row.type) + '"></i></div>' +
+            '<div class="tx-main">' +
+              '<div class="l1"><div class="name">' + escapeHtml(name) + '</div><div class="amt">' + escapeHtml(amt) + '</div></div>' +
+              '<div class="meta">' + escapeHtml(meta) + (row.description ? (" • " + escapeHtml(row.description)) : "") + '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join("");
+    }
+
+    function buildStateFromClaims(claims) {
+      const map = {};
+      (Array.isArray(claims) ? claims : []).forEach((c) => {
+        if (!c || !c.task_key) return;
+        const st = String(c.status || "").toLowerCase();
+        map[String(c.task_key)] = { status: st === "credited" ? "completed" : "processing" };
+      });
+      return map;
+    }
+
+    function earliestPaidDeposit(deposits) {
+      const paid = (Array.isArray(deposits) ? deposits : []).filter((d) => String(d.status || "").toLowerCase() === "paid");
+      paid.sort((a,b) => new Date(a.created_at) - new Date(b.created_at));
+      return paid[0] || null;
+    }
+
+    function findMatchingDeposit(deposits, required, mode) {
+      const paid = (Array.isArray(deposits) ? deposits : []).filter((d) => String(d.status || "").toLowerCase() === "paid");
+      if (mode === "gte") {
+        return paid.find((d) => Number(d.amount) >= Number(required)) || null;
+      }
+      return paid.find((d) => Number(d.amount) === Number(required)) || null;
+    }
+
+    async function refreshSummary(userId) {
+      const walletEl = document.getElementById("walletValue");
+      const profitEl = document.getElementById("todayProfitValue");
+
+      const w = await window.db.getWalletBalance(userId);
+      if (w.error) throw new Error(w.error);
+      if (walletEl) walletEl.textContent = fmtRs(w.data && w.data.balance);
+
+      const p = await window.db.getTodayProfit(userId);
+      if (p.error) throw new Error(p.error);
+      if (profitEl) profitEl.textContent = fmtRs(p.data && p.data.profit);
+    }
+
+    async function refreshTx(userId) {
+      const out = await window.db.fetchTransactions(userId);
+      if (out.error) throw new Error(out.error);
+      renderTx(out.data || []);
+    }
+
+    async function autoCreditBonusIfNeeded(userId, task, deposit, claimByKey) {
+      const existing = claimByKey[task.key] || null;
+      if (existing && String(existing.status || "").toLowerCase() === "credited") return;
+
+      // Ensure a claim row exists (idempotent).
+      let claim = existing;
+      if (!claim) {
+        const created = await window.db.ensureRechargeBonusClaim({
+          user_id: userId,
+          task_key: task.key,
+          required_amount: task.required,
+          bonus_amount: task.bonus,
+          deposit_id: deposit ? deposit.id : null
+        });
+        if (created.error) throw new Error(created.error);
+        claim = created.data;
+        claimByKey[task.key] = claim;
+      }
+
+      if (claim && String(claim.status || "").toLowerCase() === "credited") return;
+
+      // Credit wallet + write transaction, then mark claim as credited.
+      const w = await window.db.walletDelta(userId, task.bonus);
+      if (w.error) throw new Error(w.error);
+
+      const tx = await window.db.createTransaction({
+        user_id: userId,
+        amount: task.bonus,
+        type: "recharge_bonus",
+        status: "paid",
+        description: task.title + " bonus credited"
+      });
+      if (tx.error) throw new Error(tx.error);
+
+      if (claim && claim.id) {
+        const upd = await window.db.updateRechargeBonusClaim(claim.id, {
+          status: "credited",
+          credited_at: new Date().toISOString(),
+          transaction_id: tx.data && tx.data.id ? tx.data.id : null
+        });
+        if (upd.error) throw new Error(upd.error);
+      }
+    }
+
+    async function refreshAll() {
+      setError("");
+      const userId = (typeof getCurrentUserId === "function") ? getCurrentUserId() : localStorage.getItem("userId");
+      if (!userId) {
+        setError("Please login first.");
+        renderTasks({});
+        renderTx([]);
+        return;
+      }
+      if (!window.db) {
+        setError("Supabase client not ready.");
+        return;
+      }
+
+      // Base state from claims.
+      const claimsRes = await window.db.getRechargeBonusClaims(userId);
+      if (claimsRes.error) throw new Error(claimsRes.error);
+      const claims = claimsRes.data || [];
+      const claimByKey = {};
+      claims.forEach((c) => { if (c && c.task_key) claimByKey[String(c.task_key)] = c; });
+
+      // Fetch deposits to evaluate task conditions.
+      const depRes = await window.db.getDepositsByUserId(userId);
+      if (depRes.error) throw new Error(depRes.error);
+      let deposits = depRes.data || [];
+      if (!Array.isArray(deposits) || deposits.length === 0) {
+        // Some schemas store recharges only in the transactions table (still real Supabase data).
+        if (typeof window.db.getTransactionsByUserId === "function") {
+          const txOnly = await window.db.getTransactionsByUserId(userId);
+          if (txOnly && !txOnly.error && Array.isArray(txOnly.data)) {
+            deposits = txOnly.data
+              .filter((r) => String(r.type || "").toLowerCase() === "deposit")
+              .map((r) => ({ id: r.id, amount: r.amount, status: r.status || "paid", created_at: r.created_at }));
+          }
+        }
+      }
+
+      // Render initial view (shows completed/processing from claims).
+      const state = buildStateFromClaims(claims);
+      TASKS.forEach((t) => { if (!state[t.key]) state[t.key] = { status: "locked" }; });
+      renderTasks(state);
+
+      // Auto-process any satisfied tasks (no manual claiming).
+      for (let i = 0; i < TASKS.length; i += 1) {
+        const task = TASKS[i];
+        const already = claimByKey[task.key] && String(claimByKey[task.key].status || "").toLowerCase() === "credited";
+        if (already) continue;
+
+        let match = null;
+        if (task.key === "first_recharge_5000") {
+          const first = earliestPaidDeposit(deposits);
+          if (first && Number(first.amount) >= 5000) match = first;
+        } else {
+          match = findMatchingDeposit(deposits, task.required, "eq");
+        }
+
+        if (match) {
+          state[task.key] = { status: "processing" };
+          renderTasks(state);
+          await autoCreditBonusIfNeeded(userId, task, match, claimByKey);
+        } else {
+          // show unlocked if condition satisfied but not yet credited (should not happen for this task set)
+          state[task.key] = { status: "locked" };
+        }
+      }
+
+      // Reload claims and render final status.
+      const claimsRes2 = await window.db.getRechargeBonusClaims(userId);
+      if (claimsRes2.error) throw new Error(claimsRes2.error);
+      const finalState = buildStateFromClaims(claimsRes2.data || []);
+      TASKS.forEach((t) => { if (!finalState[t.key]) finalState[t.key] = { status: "locked" }; });
+      renderTasks(finalState);
+
+      await refreshSummary(userId);
+      await refreshTx(userId);
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      await initSupabase();
+      document.getElementById("refreshBtn").addEventListener("click", () => refreshAll().catch((e) => setError(e.message || String(e))));
+      refreshAll().catch((e) => setError(e.message || String(e)));
+    });
+  </script>
+</body>
+</html>

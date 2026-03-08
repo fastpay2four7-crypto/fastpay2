@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Profile - Fastpay</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:#f5f6fa;color:#333;}
+.page-container{max-width:480px;margin:auto;background:#fff;box-shadow:0 0 20px rgba(0,0,0,0.1);}
+.content{padding-bottom:80px;}
+.header{background:linear-gradient(135deg,#6C5CE7,#a29bfe);padding:20px;display:flex;justify-content:space-between;align-items:center;}
+.header h2{color:#fff;font-size:20px;}
+.header i{color:#fff;font-size:20px;cursor:pointer;}
+.profile-card{background:linear-gradient(135deg,#6C5CE7,#a29bfe);margin:15px;padding:30px;border-radius:12px;text-align:center;position:relative;}
+.profile-avatar{width:80px;height:80px;border-radius:50%;border:4px solid #fff;margin:0 auto 15px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.profile-avatar img{width:100%;height:100%;object-fit:cover;}
+.profile-avatar .avatar-icon{font-size:40px;color:#6C5CE7;}
+.edit-avatar{position:absolute;right:calc(50% - 50px);bottom:25px;background:#fff;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#6C5CE7;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.2);}
+.profile-card h3{color:#fff;font-size:18px;margin-bottom:5px;}
+.profile-card p{color:rgba(255,255,255,0.8);font-size:14px;}
+.wallet-row{display:flex;gap:15px;margin:0 15px 15px;}
+.wallet-box{flex:1;background:#fff;padding:20px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,0.08);text-align:center;cursor:pointer;transition:transform 0.3s, box-shadow 0.3s;}
+.wallet-box:hover{transform:translateY(-3px);box-shadow:0 5px 15px rgba(108,92,231,0.2);}
+.wallet-box p{font-size:12px;color:#888;margin-bottom:5px;}
+.wallet-box h3{font-size:22px;color:#6C5CE7;}
+.wallet-box.static{cursor:default;}
+.wallet-box.static:hover{transform:none;box-shadow:0 2px 10px rgba(0,0,0,0.08);}
+.account-info{background:#fff;margin:15px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,0.08);overflow:hidden;}
+.info-item{display:flex;align-items:center;padding:15px;border-bottom:1px solid #eee;}
+.info-item:last-child{border-bottom:none;}
+.info-item i{width:35px;height:35px;background:rgba(108,92,231,0.1);color:#6C5CE7;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-right:12px;}
+.info-item span{width:60px;font-size:13px;color:#888;}
+.info-item p{flex:1;font-size:14px;font-weight:600;}
+.menu-list{background:#fff;margin:15px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,0.08);overflow:hidden;}
+.menu-item{display:flex;align-items:center;padding:15px;border-bottom:1px solid #eee;cursor:pointer;}
+.menu-item:last-child{border-bottom:none;}
+.menu-item i{width:35px;color:#6C5CE7;font-size:18px;}
+.menu-item span{flex:1;font-size:14px;}
+.menu-item i:last-child{width:auto;color:#ccc;}
+.stats-section{background:#fff;margin:15px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,0.08);overflow:hidden;}
+.stats-head{padding:15px 15px 10px;border-bottom:1px solid #eee;}
+.stats-head h3{font-size:14px;color:#333;margin-bottom:4px;}
+.stats-head p{font-size:11px;color:#888;line-height:1.4;}
+.stats-tabs{display:flex;gap:10px;padding:12px 15px;border-bottom:1px solid #eee;background:#fff;}
+.stats-tab{flex:1;border:none;border-radius:999px;padding:10px 10px;font-size:12px;font-weight:700;background:#eee;color:#444;cursor:pointer;transition:all 0.25s;text-align:center;}
+.stats-tab.active{background:linear-gradient(135deg,#6C5CE7,#a29bfe);color:#fff;box-shadow:0 6px 16px rgba(108,92,231,0.22);}
+.stats-grid{padding:12px 15px;display:flex;flex-direction:column;gap:10px;}
+.stat-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid #eee;border-radius:12px;background:#fff;}
+.stat-left{display:flex;align-items:center;gap:10px;min-width:0;}
+.stat-ico{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#6C5CE7;background:rgba(108,92,231,0.10);flex:0 0 auto;}
+.stat-name{font-size:13px;font-weight:800;color:#2e2a52;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px;}
+.stat-right{text-align:right;flex:0 0 auto;}
+.stat-amt{font-size:14px;font-weight:900;color:#6C5CE7;line-height:1.2;}
+.stat-count{margin-top:3px;font-size:11px;font-weight:800;color:#6b6b7e;}
+.stats-error{margin:0 15px 12px;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,82,82,0.25);background:rgba(255,82,82,0.08);color:#a82828;font-size:12px;line-height:1.4;display:none;}
+.logout-section{padding:15px;}
+.logout-btn{width:100%;background:transparent;color:#ff5252;border:2px solid #ff5252;padding:15px;border-radius:12px;font-weight:600;cursor:pointer;}
+.logout-btn:hover{background:#ff5252;color:#fff;}
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #eee;}
+.nav-item{text-align:center;color:#888;font-size:11px;text-decoration:none;}
+.nav-item i{font-size:20px;display:block;margin-bottom:3px;}
+.nav-item.active{color:#6C5CE7;}
+.center-btn{background:linear-gradient(135deg,#6C5CE7,#a29bfe);color:#fff;width:45px;height:45px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-top:-20px;}
+</style>
+</head>
+<body>
+<div class="page-container">
+<div class="content">
+<div class="header">
+<h2>My Account</h2>
+<div style="display:flex;gap:15px;">
+<i class="fa fa-bell" onclick="window.location.href='notifications.html'" style="cursor:pointer;"></i>
+<i class="fa fa-sign-out-alt" onclick="logout()" style="cursor:pointer;"></i>
+</div>
+</div>
+<div class="profile-card">
+<div class="profile-avatar" id="profileAvatar">
+<img id="avatarImg" src="" style="display:none;">
+<i class="fa fa-user avatar-icon" id="avatarIcon"></i>
+</div>
+<h3 id="userName">Loading...</h3>
+<p id="userPhone">-</p>
+</div>
+<div class="wallet-row">
+<div class="wallet-box static">
+<p>Wallet Balance</p>
+<h3 id="walletBalance">Rs0</h3>
+</div>
+</div>
+<div class="account-info">
+<div class="info-item">
+<i class="fa fa-envelope"></i>
+<span>Email</span>
+<p id="userEmail">-</p>
+</div>
+<div class="info-item">
+<i class="fa fa-phone"></i>
+<span>Phone</span>
+<p id="userPhone2">-</p>
+</div>
+</div>
+<div class="stats-section" id="statsSection">
+<div class="stats-head">
+<h3>Data Statistics</h3>
+<p>Auto-updated from your verified Supabase transactions</p>
+</div>
+<div class="stats-tabs" role="tablist" aria-label="Statistics range">
+<button class="stats-tab active" data-range="today" role="tab" aria-selected="true">Today</button>
+<button class="stats-tab" data-range="yesterday" role="tab" aria-selected="false">Yesterday</button>
+<button class="stats-tab" data-range="last30" role="tab" aria-selected="false">Last 30 Days</button>
+</div>
+<div class="stats-error" id="statsError"></div>
+<div class="stats-grid" id="statsGrid"></div>
+</div>
+<div class="menu-list">
+<div class="menu-item" onclick="window.location.href='buy-history.html'">
+<i class="fa fa-download"></i>
+<span>Buy History</span>
+<i class="fa fa-arrow-right"></i>
+</div>
+<div class="menu-item" onclick="window.location.href='sell-history.html'">
+<i class="fa fa-upload"></i>
+<span>Sell History</span>
+<i class="fa fa-arrow-right"></i>
+</div>
+<div class="menu-item" onclick="window.location.href='task-reward.html'">
+<i class="fa fa-gift"></i>
+<span>Task Reward</span>
+<i class="fa fa-arrow-right"></i>
+</div>
+<div class="menu-item" onclick="window.location.href='customer-service.html'">
+<i class="fa fa-headset"></i>
+<span>Customer Service</span>
+<i class="fa fa-arrow-right"></i>
+</div>
+</div>
+<div class="logout-section">
+<button class="logout-btn" onclick="logout()">Logout</button>
+</div>
+</div>
+<div class="bottom-nav">
+<a href="home.html" class="nav-item"><i class="fa fa-home"></i><span>Home</span></a>
+<a href="order.html" class="nav-item"><i class="fa fa-list"></i><span>Order</span></a>
+<a href="upi.html" class="nav-item center-btn"><i class="fa fa-plus"></i></a>
+<a href="team.html" class="nav-item"><i class="fa fa-users"></i><span>Team</span></a>
+<a href="profile.html" class="nav-item active"><i class="fa fa-user"></i><span>My</span></a>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../supabase.js/supabase.js"></script>
+<script src="../js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async function() {
+    await initSupabase();
+    loadUserProfileData();
+    loadWalletBalance();
+    initStatistics();
+});
+
+async function loadUserProfileData() {
+    const userId = localStorage.getItem('userId');
+    if (!userId) {
+        const currentUser = localStorage.getItem('currentUser');
+        if (currentUser) {
+            const user = JSON.parse(currentUser);
+            updateProfileDisplay(user);
+        }
+        return;
+    }
+    
+    try {
+        if (window.db && typeof window.db.getUser === 'function') {
+            const { data, error } = await window.db.getUser(userId);
+            
+            if (data && !error) {
+                updateProfileDisplay(data);
+            }
+        }
+    } catch (error) {
+        console.error('Error loading profile:', error);
+    }
+}
+
+function updateProfileDisplay(user) {
+    if (!user) return;
+    if (document.getElementById('userName')) document.getElementById('userName').textContent = user.name || user.email || 'User';
+    if (document.getElementById('userEmail')) document.getElementById('userEmail').textContent = user.email || '-';
+    if (document.getElementById('userPhone')) document.getElementById('userPhone').textContent = user.phone || '-';
+    if (document.getElementById('userPhone2')) document.getElementById('userPhone2').textContent = user.phone || '-';
+}
+
+async function loadWalletFromSupabase() {
+    const userId = localStorage.getItem('userId');
+    if (!userId) return;
+    
+    try {
+        if (window.db && typeof window.db.getWalletBalance === 'function') {
+            const { data, error } = await window.db.getWalletBalance(userId);
+            
+            if (data && !error) {
+                const balance = parseFloat(data.balance || 0);
+                document.getElementById('walletBalance').textContent = 'Rs' + balance.toLocaleString();
+            }
+        }
+    } catch (error) {
+        console.error('Error loading wallet:', error);
+    }
+}
+
+function logout() {
+    if (confirm('Are you sure you want to logout?')) {
+        sessionStorage.clear();
+        localStorage.removeItem('currentUser');
+        localStorage.removeItem('userId');
+        window.location.href = 'login.html';
+    }
+}
+
+function fmtRs(amount) {
+    const n = Number(amount);
+    const v = Number.isFinite(n) ? n : 0;
+    return 'Rs' + v.toLocaleString();
+}
+
+function startOfDay(d) {
+    const x = new Date(d);
+    x.setHours(0, 0, 0, 0);
+    return x;
+}
+
+function ymd(dateObj) {
+    return new Date(dateObj).toISOString().slice(0, 10);
+}
+
+function setStatsError(msg) {
+    const el = document.getElementById('statsError');
+    if (!el) return;
+    if (!msg) {
+        el.style.display = 'none';
+        el.textContent = '';
+        return;
+    }
+    el.style.display = 'block';
+    el.textContent = String(msg);
+}
+
+function renderStats(data) {
+    const host = document.getElementById('statsGrid');
+    if (!host) return;
+
+    const rows = [
+        { key: 'buy_inr', label: 'Buy INR', icon: 'fa-indian-rupee-sign' },
+        { key: 'buy_usdt', label: 'Buy USDT', icon: 'fa-dollar-sign' },
+        { key: 'earnings', label: 'Earnings', icon: 'fa-coins' },
+        { key: 'sell', label: 'Sell', icon: 'fa-arrow-up' }
+    ];
+
+    host.innerHTML = rows.map((r) => {
+        const item = data && data[r.key] ? data[r.key] : { amount: 0, count: 0 };
+        return (
+            '<div class="stat-row">' +
+              '<div class="stat-left">' +
+                '<div class="stat-ico"><i class="fa ' + r.icon + '"></i></div>' +
+                '<div class="stat-name">' + r.label + '</div>' +
+              '</div>' +
+              '<div class="stat-right">' +
+                '<div class="stat-amt">' + fmtRs(item.amount) + '</div>' +
+                '<div class="stat-count">' + Number(item.count || 0).toLocaleString() + ' count</div>' +
+              '</div>' +
+            '</div>'
+        );
+    }).join('');
+}
+
+async function loadStatistics(rangeKey) {
+    setStatsError('');
+    const userId = (typeof getCurrentUserId === 'function') ? getCurrentUserId() : localStorage.getItem('userId');
+    if (!userId) {
+        setStatsError('Please login first.');
+        return;
+    }
+    if (!window.db || typeof window.db.getProfileStatistics !== 'function') {
+        setStatsError('Statistics service is not available.');
+        return;
+    }
+
+    const now = new Date();
+    const todayStart = startOfDay(now);
+    const yesterdayStart = new Date(todayStart);
+    yesterdayStart.setDate(yesterdayStart.getDate() - 1);
+
+    let from = todayStart;
+    let to = now;
+    let dateFrom = ymd(todayStart);
+    let dateTo = ymd(now);
+
+    if (rangeKey === 'yesterday') {
+        from = yesterdayStart;
+        to = todayStart;
+        dateFrom = ymd(yesterdayStart);
+        dateTo = ymd(yesterdayStart);
+    } else if (rangeKey === 'last30') {
+        const start = new Date(todayStart);
+        start.setDate(start.getDate() - 29);
+        from = start;
+        to = now;
+        dateFrom = ymd(start);
+        dateTo = ymd(now);
+    }
+
+    const res = await window.db.getProfileStatistics(userId, from.toISOString(), to.toISOString(), dateFrom, dateTo);
+    if (res.error || !res.data) {
+        setStatsError(res.error || 'Failed to load statistics');
+        return;
+    }
+    renderStats(res.data);
+}
+
+function initStatistics() {
+    const tabs = Array.from(document.querySelectorAll('.stats-tab'));
+    if (tabs.length === 0) return;
+
+    tabs.forEach((btn) => {
+        btn.addEventListener('click', async function() {
+            tabs.forEach((b) => {
+                b.classList.remove('active');
+                b.setAttribute('aria-selected', 'false');
+            });
+            this.classList.add('active');
+            this.setAttribute('aria-selected', 'true');
+            await loadStatistics(this.getAttribute('data-range') || 'today');
+        });
+    });
+
+    loadStatistics('today');
+}
+</script>
+</body>
+</html>
+

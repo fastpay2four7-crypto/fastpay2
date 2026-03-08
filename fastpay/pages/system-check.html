@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>System Check - Fastpay</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f5f6fa;
+      --card:#fff;
+      --text:#23203f;
+      --muted:#6b6b7e;
+      --border:#eceefe;
+      --brand1:#6C5CE7;
+      --brand2:#a29bfe;
+      --good:#00B894;
+      --warn:#f39c12;
+      --bad:#ff5252;
+      --shadow:0 14px 28px rgba(108,92,231,0.14);
+    }
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+    body{background:var(--bg);color:var(--text);}
+    .page{max-width:480px;margin:0 auto;min-height:100vh;background:#fff;}
+    .header{
+      background:linear-gradient(135deg,var(--brand1),var(--brand2));
+      padding:18px 16px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      position:sticky;
+      top:0;
+      z-index:5;
+    }
+    .back{
+      width:40px;height:40px;border-radius:12px;
+      display:flex;align-items:center;justify-content:center;
+      color:#fff;text-decoration:none;
+      background:rgba(255,255,255,0.16);
+      border:1px solid rgba(255,255,255,0.22);
+    }
+    .header h1{font-size:16px;color:#fff;line-height:1.2;}
+
+    .wrap{padding:14px 14px 90px;}
+    .card{
+      background:linear-gradient(145deg,#ffffff,#f6f7ff);
+      border:1px solid var(--border);
+      border-radius:18px;
+      box-shadow:var(--shadow);
+      padding:16px;
+      overflow:hidden;
+      position:relative;
+    }
+    .title{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      margin-bottom:10px;
+    }
+    .title .h{
+      display:flex;flex-direction:column;gap:2px;
+      min-width:0;
+    }
+    .title h2{font-size:15px;font-weight:900;color:#2e2a52;}
+    .title p{font-size:12px;color:var(--muted);line-height:1.4;}
+
+    .status-pill{
+      padding:7px 10px;
+      border-radius:999px;
+      font-size:11px;
+      font-weight:900;
+      white-space:nowrap;
+      border:1px solid rgba(108,92,231,0.18);
+      background:rgba(108,92,231,0.10);
+      color:var(--brand1);
+    }
+    .status-pill.good{border-color:rgba(0,184,148,0.22);background:rgba(0,184,148,0.14);color:var(--good);}
+    .status-pill.warn{border-color:rgba(243,156,18,0.25);background:rgba(243,156,18,0.14);color:var(--warn);}
+    .status-pill.bad{border-color:rgba(255,82,82,0.25);background:rgba(255,82,82,0.10);color:var(--bad);}
+
+    .grid{
+      margin-top:12px;
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0, 1fr));
+      gap:10px;
+    }
+    .kv{
+      background:#fff;
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:12px;
+    }
+    .kv .k{font-size:11px;color:var(--muted);font-weight:800;}
+    .kv .v{margin-top:4px;font-size:13px;font-weight:900;color:#2e2a52;word-break:break-word;}
+    .kv .v.amount{color:var(--brand1);font-size:16px;}
+
+    .center{
+      margin-top:14px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      text-align:center;
+      gap:10px;
+    }
+
+    .ring{
+      width:140px;height:140px;border-radius:50%;
+      display:grid;place-items:center;
+      background:conic-gradient(var(--brand1) 0deg, rgba(108,92,231,0.12) 0deg);
+      position:relative;
+      box-shadow:0 18px 40px rgba(108,92,231,0.18);
+    }
+    .ring:before{
+      content:"";
+      position:absolute;
+      inset:12px;
+      border-radius:50%;
+      background:linear-gradient(145deg,#ffffff,#f6f7ff);
+      border:1px solid var(--border);
+    }
+    .ring .inside{
+      position:relative;
+      z-index:1;
+      display:flex;
+      flex-direction:column;
+      gap:2px;
+      align-items:center;
+    }
+    .ring .inside .big{font-size:18px;font-weight:1000;color:#2e2a52;}
+    .ring .inside .small{font-size:11px;font-weight:800;color:var(--muted);}
+
+    .hint{
+      font-size:12px;
+      color:var(--muted);
+      line-height:1.55;
+      margin-top:2px;
+    }
+
+    .ok{
+      margin-top:14px;
+      width:100%;
+      border:none;
+      padding:16px 18px;
+      border-radius:999px;
+      font-size:15px;
+      font-weight:1000;
+      cursor:pointer;
+      color:#fff;
+      background:linear-gradient(135deg,var(--brand1),var(--brand2));
+      box-shadow:0 10px 26px rgba(108,92,231,0.32);
+    }
+    .ok:active{transform:scale(0.99);}
+
+    .error{
+      margin-top:12px;
+      padding:12px 14px;
+      border-radius:16px;
+      border:1px solid rgba(255,82,82,0.25);
+      background:rgba(255,82,82,0.08);
+      color:#a82828;
+      font-size:12px;
+      line-height:1.45;
+      display:none;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="header">
+      <a class="back" href="home.html" aria-label="Back"><i class="fa fa-arrow-left"></i></a>
+      <h1>System Check</h1>
+    </div>
+    <div class="wrap">
+      <div class="card">
+        <div class="title">
+          <div class="h">
+            <h2>Payment Confirmation</h2>
+            <p id="subTitle">Confirming your payment details</p>
+          </div>
+          <div class="status-pill" id="statusPill">Confirming</div>
+        </div>
+
+        <div class="grid">
+          <div class="kv">
+            <div class="k">Order ID</div>
+            <div class="v" id="orderId">-</div>
+          </div>
+          <div class="kv">
+            <div class="k">Payment Amount</div>
+            <div class="v amount" id="amount">Rs0</div>
+          </div>
+        </div>
+
+        <div class="center">
+          <div class="ring" id="ring" aria-label="Verification progress">
+            <div class="inside">
+              <div class="big" id="countdown">60s</div>
+              <div class="small" id="ringLabel">System Check</div>
+            </div>
+          </div>
+          <div class="hint" id="hint">
+            Your order is now in <strong>Pending Verification</strong>. You can go back to Home. Our system/admin will verify the payment and update the status automatically.
+          </div>
+          <button class="ok" id="okBtn">OK</button>
+          <div class="error" id="errorBox"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../supabase.js/supabase.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    const MAX_SECONDS = 60;
+    let secondsLeft = MAX_SECONDS;
+    let pollTimer = null;
+    let tickTimer = null;
+    let currentOrderId = null;
+
+    function fmtRs(v){
+      const n = Number(v);
+      return "Rs" + (Number.isFinite(n) ? n : 0).toLocaleString();
+    }
+
+    function setError(msg){
+      const box = document.getElementById("errorBox");
+      if (!box) return;
+      if (!msg){ box.style.display="none"; box.textContent=""; return; }
+      box.style.display="block";
+      box.textContent = String(msg);
+    }
+
+    function setRingProgress(progress){
+      const ring = document.getElementById("ring");
+      const p = Math.max(0, Math.min(1, Number(progress) || 0));
+      const deg = Math.round(p * 360);
+      ring.style.background = "conic-gradient(var(--brand1) " + deg + "deg, rgba(108,92,231,0.12) 0deg)";
+    }
+
+    function setStatus(kind, text, subtitle){
+      const pill = document.getElementById("statusPill");
+      const sub = document.getElementById("subTitle");
+      pill.className = "status-pill" + (kind ? (" " + kind) : "");
+      pill.textContent = text || "Confirming";
+      if (sub && subtitle) sub.textContent = subtitle;
+    }
+
+    async function loadOnce(){
+      const params = new URLSearchParams(window.location.search);
+      currentOrderId = params.get("order_id") || params.get("id") || "";
+      if (!currentOrderId) throw new Error("Missing order_id");
+
+      document.getElementById("orderId").textContent = currentOrderId;
+
+      const orderRes = await window.db.getOrderById(currentOrderId);
+      if (orderRes.error || !orderRes.data) throw new Error(orderRes.error || "Order not found");
+
+      // Require proof submission (payment record) before system check.
+      const payRes = await window.db.getPaymentByOrderId(currentOrderId);
+      if (payRes.error) throw new Error(payRes.error);
+      if (!payRes.data) {
+        throw new Error("Payment proof not found for this order.");
+      }
+
+      // Ensure status is stored as pending verification after proof submission.
+      const st = String(orderRes.data.status || "").toLowerCase();
+      if (st !== "pending_verification" && st !== "paid" && st !== "cancelled") {
+        await window.db.updateOrderStatus(currentOrderId, "pending_verification");
+      }
+
+      document.getElementById("amount").textContent = fmtRs(orderRes.data.amount || 0);
+    }
+
+    async function poll(){
+      if (!currentOrderId) return;
+      const orderRes = await window.db.getOrderById(currentOrderId);
+      if (!orderRes.error && orderRes.data){
+        const st = String(orderRes.data.status || "").toLowerCase();
+        if (st === "paid"){
+          setStatus("good", "Verified", "Payment verified successfully");
+          document.getElementById("ringLabel").textContent = "Verified";
+          document.getElementById("countdown").textContent = "Done";
+          setRingProgress(1);
+          stopTimers();
+          return;
+        }
+        if (st === "cancelled"){
+          setStatus("bad", "Cancelled", "Order was cancelled by admin");
+          document.getElementById("ringLabel").textContent = "Cancelled";
+          document.getElementById("countdown").textContent = "Stop";
+          stopTimers();
+          return;
+        }
+      }
+    }
+
+    function stopTimers(){
+      if (pollTimer) clearInterval(pollTimer);
+      if (tickTimer) clearInterval(tickTimer);
+      pollTimer = null;
+      tickTimer = null;
+    }
+
+    function startTimers(){
+      secondsLeft = MAX_SECONDS;
+      setRingProgress(0);
+      document.getElementById("countdown").textContent = secondsLeft + "s";
+
+      tickTimer = setInterval(() => {
+        secondsLeft -= 1;
+        if (secondsLeft <= 0){
+          secondsLeft = 0;
+          document.getElementById("countdown").textContent = "0s";
+          setRingProgress(1);
+          setStatus("warn", "Pending", "Still verifying. You can safely go back to Home.");
+          // keep polling even after countdown ends
+          return;
+        }
+        document.getElementById("countdown").textContent = secondsLeft + "s";
+        const done = (MAX_SECONDS - secondsLeft) / MAX_SECONDS;
+        setRingProgress(done);
+      }, 1000);
+
+      pollTimer = setInterval(() => {
+        poll().catch(() => {});
+      }, 4000);
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      document.getElementById("okBtn").addEventListener("click", () => { window.location.href = "home.html"; });
+      await initSupabase();
+      try{
+        await loadOnce();
+        startTimers();
+        poll().catch(() => {});
+      }catch(e){
+        setError(e.message || String(e));
+      }
+    });
+  </script>
+</body>
+</html>

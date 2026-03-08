@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UPI Accounts - Fastpay</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#f5f6fa;
+color:#333;
+}
+
+.page-container{
+max-width:480px;
+margin:auto;
+min-height:100vh;
+background:#fff;
+box-shadow:0 0 20px rgba(0,0,0,0.1);
+padding-bottom: 120px;
+}
+
+/* HEADER */
+
+.header{
+background:linear-gradient(135deg,#6C5CE7,#a29bfe);
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.header h2{
+color:#fff;
+font-size:20px;
+}
+
+.header a{
+color:#fff;
+font-size:20px;
+}
+
+/* TABS */
+
+.tabs{
+display:flex;
+gap:10px;
+padding:15px;
+background:#fff;
+}
+
+.tab{
+flex:1;
+padding:12px;
+border-radius:25px;
+border:none;
+background:#eee;
+font-weight:600;
+cursor:pointer;
+transition:all 0.3s;
+text-align:center;
+}
+
+.tab.active{
+background:linear-gradient(135deg,#6C5CE7,#a29bfe);
+color:#fff;
+}
+
+/* UPI ACCOUNTS LIST */
+
+.accounts-section{
+padding:15px;
+}
+
+.section-title{
+font-size:14px;
+color:#888;
+margin-bottom:12px;
+font-weight:600;
+}
+
+.upi-account{
+background:#fff;
+border-radius:12px;
+box-shadow:0 2px 10px rgba(0,0,0,0.08);
+margin-bottom:12px;
+overflow:hidden;
+}
+
+.upi-header{
+display:flex;
+align-items:center;
+padding:15px;
+background:linear-gradient(135deg,#6C5CE7,#a29bfe);
+color:#fff;
+}
+
+.provider-logo{
+width:40px;
+height:40px;
+border-radius:10px;
+background:#fff;
+display:flex;
+align-items:center;
+justify-content:center;
+margin-right:12px;
+overflow:hidden;
+}
+
+.provider-logo img{
+width:100%;
+height:100%;
+object-fit:contain;
+}
+
+.provider-logo i{
+font-size:20px;
+color:#6C5CE7;
+}
+
+.provider-info{
+flex:1;
+}
+
+.provider-info h3{
+font-size:16px;
+margin-bottom:2px;
+}
+
+.provider-info p{
+font-size:12px;
+opacity:0.9;
+}
+
+.upi-details{
+padding:15px;
+}
+
+.detail-row{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:12px;
+}
+
+.detail-row:last-child{
+margin-bottom:0;
+}
+
+.detail-label{
+font-size:13px;
+color:#888;
+}
+
+.detail-value{
+font-size:13px;
+font-weight:600;
+}
+
+.status-badge{
+padding:4px 10px;
+border-radius:15px;
+font-size:11px;
+font-weight:600;
+}
+
+.status-badge.authorized{
+background:rgba(0,184,148,0.15);
+color:#00B894;
+}
+
+.status-badge.unauthorized{
+background:rgba(255,82,82,0.15);
+color:#ff5252;
+}
+
+/* TOGGLE SWITCH */
+
+.toggle-container{
+display:flex;
+align-items:center;
+gap:8px;
+}
+
+.toggle-label{
+font-size:12px;
+color:#666;
+}
+
+.toggle-switch{
+position:relative;
+width:50px;
+height:26px;
+}
+
+.toggle-switch input{
+opacity:0;
+width:0;
+height:0;
+}
+
+.toggle-slider{
+position:absolute;
+cursor:pointer;
+top:0;
+left:0;
+right:0;
+bottom:0;
+background:#ccc;
+border-radius:26px;
+transition:0.3s;
+}
+
+.toggle-slider:before{
+position:absolute;
+content:"";
+height:20px;
+width:20px;
+left:3px;
+bottom:3px;
+background:#fff;
+border-radius:50%;
+transition:0.3s;
+}
+
+.toggle-switch input:checked + .toggle-slider{
+background:linear-gradient(135deg,#00B894,#55EFC4);
+}
+
+.toggle-switch input:checked + .toggle-slider:before{
+transform:translateX(24px);
+}
+
+/* EMPTY STATE */
+
+.empty-state{
+text-align:center;
+padding:40px 20px;
+color:#888;
+}
+
+.empty-state i{
+font-size:50px;
+margin-bottom:15px;
+color:#ddd;
+}
+
+.empty-state h3{
+font-size:18px;
+margin-bottom:8px;
+color:#333;
+}
+
+.empty-state p{
+font-size:14px;
+}
+
+/* ADD BUTTON */
+
+.add-btn-container{
+position:fixed;
+bottom:70px;
+left:50%;
+transform:translateX(-50%);
+width:100%;
+max-width:480px;
+padding:15px;
+background:linear-gradient(to top, #fff 80%, transparent);
+}
+
+.add-btn{
+width:100%;
+background:linear-gradient(135deg,#6C5CE7,#a29bfe);
+color:#fff;
+border:none;
+padding:18px;
+border-radius:30px;
+font-size:16px;
+font-weight:700;
+cursor:pointer;
+display:flex;
+align-items:center;
+justify-content:center;
+gap:10px;
+box-shadow:0 5px 20px rgba(108,92,231,0.4);
+transition:transform 0.3s, box-shadow 0.3s;
+}
+
+.add-btn:hover{
+transform:scale(1.02);
+box-shadow:0 8px 25px rgba(108,92,231,0.5);
+}
+
+.add-btn i{
+font-size:18px;
+}
+
+/* NAVBAR */
+
+.bottom-nav{
+position:fixed;
+bottom:0;
+left:50%;
+transform:translateX(-50%);
+width:100%;
+max-width:480px;
+background:#fff;
+display:flex;
+justify-content:space-around;
+padding:12px 0;
+border-top:1px solid #eee;
+}
+
+.nav-item{
+text-align:center;
+color:#888;
+font-size:11px;
+text-decoration:none;
+}
+
+.nav-item i{
+font-size:20px;
+display:block;
+margin-bottom:3px;
+}
+
+.nav-item.active{
+color:#6C5CE7;
+}
+
+.center-btn{
+background:linear-gradient(135deg,#6C5CE7,#a29bfe);
+color:#fff;
+width:45px;
+height:45px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+margin-top:-20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="page-container">
+
+<!-- HEADER -->
+
+<div class="header">
+<a href="home.html"><i class="fa fa-arrow-left"></i></a>
+<h2>UPI Accounts</h2>
+<div></div>
+</div>
+
+<!-- TABS -->
+
+<div class="tabs">
+<button class="tab active" data-tab="sell" onclick="switchTab('sell')">
+<i class="fa fa-arrow-up"></i> Sell
+</button>
+<button class="tab" data-tab="buy" onclick="switchTab('buy')">
+<i class="fa fa-arrow-down"></i> Buy
+</button>
+</div>
+
+<!-- ACCOUNTS LIST -->
+
+<div class="accounts-section">
+
+<div id="accounts-list">
+<!-- UPI accounts will be loaded from Supabase -->
+</div>
+
+</div>
+
+<!-- ADD BUTTON -->
+
+<div class="add-btn-container">
+<button class="add-btn" onclick="window.location.href='add-upi.html'">
+<i class="fa fa-plus-circle"></i>
+Add UPI Account
+</button>
+</div>
+
+</div>
+
+<!-- NAV -->
+
+<div class="bottom-nav">
+
+<a href="home.html" class="nav-item">
+<i class="fa fa-home"></i>
+<span>Home</span>
+</a>
+
+<a href="order.html" class="nav-item">
+<i class="fa fa-list"></i>
+<span>Order</span>
+</a>
+
+<a href="upi.html" class="nav-item center-btn active">
+<i class="fa fa-plus"></i>
+</a>
+
+<a href="team.html" class="nav-item">
+<i class="fa fa-users"></i>
+<span>Team</span>
+</a>
+
+<a href="profile.html" class="nav-item">
+<i class="fa fa-user"></i>
+<span>My</span>
+</a>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../supabase.js/supabase.js"></script>
+<script src="../js/app.js"></script>
+
+<script>
+
+// Current active tab
+let currentTab = 'sell';
+
+function escapeHtml(value) {
+    return String(value || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+// Wait for Supabase to be ready
+async function initUPI() {
+    await initSupabase();
+    loadAccounts();
+}
+
+// Load UPI accounts on page load
+document.addEventListener('DOMContentLoaded', initUPI);
+
+// Switch between Sell and Buy tabs
+function switchTab(tab) {
+    currentTab = tab;
+    
+    // Update tab buttons
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelector('[data-tab="' + tab + '"]').classList.add('active');
+    
+    // Load accounts for this tab
+    loadAccounts();
+}
+
+// Load UPI accounts from Supabase
+async function loadAccounts() {
+    const container = document.getElementById('accounts-list');
+    const userId = localStorage.getItem('userId');
+    
+    if (!userId) {
+        container.innerHTML = '<div class="empty-state"><i class="fa fa-exclamation-circle"></i><h3>Please login first</h3></div>';
+        return;
+    }
+    
+    try {
+        if (window.db && typeof window.db.getUPIAccounts === 'function') {
+            const { data, error } = await window.db.getUPIAccounts(userId);
+            
+            if (error) {
+                console.error('Error loading UPI accounts:', error);
+                container.innerHTML = '<p style="color:#888;">Error loading accounts</p>';
+                return;
+            }
+            
+            const accounts = data || [];
+            
+            // Filter accounts based on current tab
+            const filteredAccounts = accounts.filter(account => {
+                // treat undefined sell/buy as enabled (backwards compatible with schema)
+                const sellEnabled = (typeof account.sell_enabled === 'undefined') ? true : account.sell_enabled;
+                const buyEnabled = (typeof account.buy_enabled === 'undefined') ? true : account.buy_enabled;
+                if (currentTab === 'sell') {
+                    return sellEnabled && account.is_active !== false;
+                } else {
+                    return buyEnabled && account.is_active !== false;
+                }
+            });
+            
+            if (filteredAccounts.length === 0) {
+                container.innerHTML = `
+                <div class="empty-state">
+                    <i class="fa fa-university"></i>
+                    <h3>No UPI Accounts</h3>
+                    <p>Add your UPI account to start ${currentTab === 'sell' ? 'selling' : 'buying'}</p>
+                </div>
+                `;
+                return;
+            }
+            
+            let html = '<div class="section-title">Your ' + (currentTab === 'sell' ? 'Sell' : 'Buy') + ' Accounts</div>';
+            
+            filteredAccounts.forEach((account) => {
+                const providerIcon = getProviderIcon(account.provider);
+                const safeProvider = escapeHtml(account.provider || 'Unknown');
+                const safeUpiId = escapeHtml(account.upi_id || '');
+                const safePhone = escapeHtml(account.phone || 'Not provided');
+                const encodedAccountId = encodeURIComponent(String(account.id || ''));
+                
+                html += `
+                <div class="upi-account">
+                    <div class="upi-header">
+                        <div class="provider-logo">
+                            <i class="${providerIcon}"></i>
+                        </div>
+                        <div class="provider-info">
+                            <h3>${safeProvider}</h3>
+                            <p>${safeUpiId}</p>
+                        </div>
+                    </div>
+                    <div class="upi-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Phone</span>
+                            <span class="detail-value">${safePhone}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Status</span>
+                            <span class="status-badge ${account.is_active ? 'authorized' : 'unauthorized'}">
+                                ${account.is_active ? 'Active' : 'Inactive'}
+                            </span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Sell</span>
+                            <div class="toggle-container">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" ${((typeof account.sell_enabled === 'undefined') ? true : account.sell_enabled) ? 'checked' : ''} 
+                                               onchange="toggleAccount(decodeURIComponent('${encodedAccountId}'), 'sell_enabled')">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Buy</span>
+                            <div class="toggle-container">
+                                <label class="toggle-switch">
+                                     <input type="checkbox" ${((typeof account.buy_enabled === 'undefined') ? true : account.buy_enabled) ? 'checked' : ''} 
+                                         onchange="toggleAccount(decodeURIComponent('${encodedAccountId}'), 'buy_enabled')">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        } else {
+            container.innerHTML = '<p style="color:#888;">Server not connected</p>';
+        }
+        
+    } catch (error) {
+        console.error('Error loading UPI accounts:', error);
+        container.innerHTML = '<p style="color:#888;">Error loading accounts</p>';
+    }
+}
+
+// Get provider icon class
+function getProviderIcon(provider) {
+    const icons = {
+        'Paytm': 'fa fa-wallet',
+        'PhonePe': 'fa fa-mobile',
+        'Airtel': 'fa fa-plane',
+        'MobiKwik': 'fa fa-bolt',
+        'Freecharge': 'fa fa-bolt',
+        'Google Pay': 'fa fa-google',
+        'Amazon Pay': 'fa fa-amazon',
+        'BHIM': 'fa fa-indian-rupee'
+    };
+    return icons[provider] || 'fa fa-university';
+}
+
+// Toggle account sell/buy status in Supabase
+async function toggleAccount(accountId, field) {
+    const userId = localStorage.getItem('userId');
+    if (!userId) return;
+    
+    try {
+        if (window.db && typeof window.db.getUPIAccounts === 'function') {
+            // Get current account to toggle
+            const { data: accounts } = await window.db.getUPIAccounts(userId);
+            const account = accounts.find(a => a.id === accountId);
+            
+            if (account) {
+                const newValue = !account[field];
+                await window.db.updateUPIAccount(accountId, { [field]: newValue });
+                
+                // Reload accounts
+                loadAccounts();
+            }
+        }
+    } catch (error) {
+        console.error('Error toggling account:', error);
+    }
+}
+
+</script>
+
+</body>
+</html>
+

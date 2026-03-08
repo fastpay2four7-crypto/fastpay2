@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home - Fastpay</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+body { background: #f5f6fa; }
+.page-container { max-width: 480px; margin: auto; background: #fff; min-height: 100vh; }
+.header { background: linear-gradient(135deg, #6C5CE7, #a29bfe); padding: 20px; display: flex; justify-content: space-between; align-items: center; }
+.header h2 { color: #fff; font-size: 20px; }
+.banner-slider { margin: 15px; position: relative; overflow: hidden; border-radius: 12px; height: 160px; background: #f0f0f0; }
+.banner-track { display: flex; height: 100%; transition: transform 0.5s ease-in-out; }
+.banner-slide { min-width: 100%; height: 100%; flex-shrink: 0; }
+.banner-slide img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
+.ratio-card { margin: 15px; height: 70px; perspective: 1000px; cursor: pointer; }
+.ratio-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; }
+.ratio-card.flipped .ratio-inner { transform: rotateY(180deg); }
+.ratio-front, .ratio-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 12px; padding: 18px; display: flex; justify-content: space-between; align-items: center; color: #fff; }
+.ratio-front { background: linear-gradient(135deg, #6C5CE7, #a29bfe); }
+.ratio-back { background: linear-gradient(135deg, #00B894, #55EFC4); transform: rotateY(180deg); }
+.ratio-info h3 { font-size: 22px; }
+.ratio-info p { font-size: 13px; opacity: 0.9; }
+.profit-row { display: flex; gap: 10px; margin: 15px; }
+.profit-box { flex: 1; background: #fff; padding: 15px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.07); }
+.profit-box p { font-size: 12px; color: #777; }
+.profit-box h3 { margin-top: 5px; color: #6C5CE7; }
+.action-row { display: flex; gap: 10px; margin: 15px; }
+.action-box { flex: 1; background: #fff; padding: 18px; text-align: center; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.07); text-decoration: none; color: #333; }
+.action-box i { font-size: 22px; margin-bottom: 6px; color: #6C5CE7; }
+.action-box p { font-size: 12px; font-weight: 600; }
+.action-box .sub-balance { display: block; margin-top: 5px; font-size: 11px; font-weight: 700; color: #6C5CE7; }
+.task-section { margin: 15px; }
+.task-banner { background: linear-gradient(135deg, #fd79a8, #fab1a0); padding: 18px; border-radius: 10px; color: #fff; display: flex; justify-content: space-between; cursor: pointer; }
+.task-banner h3 { font-size: 18px; }
+.task-banner p { font-size: 12px; opacity: 0.9; }
+.task-list { background: #fff; border-radius: 10px; margin-top: 10px; box-shadow: 0 2px 10px; display: none; }
+.task-list.show { display: block; }
+.task-item-link { cursor: pointer; background: linear-gradient(145deg, #ffffff, #f6f7ff); }
+.task-item-link .task-info p { color: #6b6b7e; }
+.task-item { padding: 15px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; }
+.task-item:last-child { border-bottom: none; }
+.task-info h4 { font-size: 14px; }
+.task-info p { font-size: 11px; color: #888; }
+.task-reward { background: linear-gradient(135deg, #00B894, #55EFC4); color: #fff; padding: 5px 12px; border-radius: 15px; font-size: 12px; font-weight: 600; border: none; cursor: pointer; }
+.task-reward[disabled] { opacity: 0.6; cursor: not-allowed; }
+.section { background: #fff; margin: 15px; padding: 18px; border-radius: 10px; box-shadow: 0 2px 10px; }
+.section h3 { font-size: 16px; margin-bottom: 8px; }
+.section p { font-size: 13px; color: #666; }
+.about-card { margin: 15px; padding: 20px; border-radius: 14px; background: linear-gradient(145deg, #fff, #f6f7ff); border: 1px solid #eceefe; box-shadow: 0 10px 26px rgba(108,92,231,0.12); cursor: pointer; }
+.about-card h3 { color: #352f6b; font-size: 18px; margin-bottom: 8px; }
+.about-card p { color: #585c76; font-size: 13px; line-height: 1.5; margin-bottom: 14px; }
+.about-points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.about-pill { padding: 9px 10px; border-radius: 10px; background: #fff; border: 1px solid #eceefe; color: #494f77; font-size: 11px; font-weight: 600; text-align: center; }
+.link-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 15px; }
+.link-card { background:#fff;border-radius:14px;border:1px solid #eceefe; box-shadow:0 10px 26px rgba(108,92,231,0.10); padding:14px; display:flex; gap:10px; align-items:center; cursor:pointer; }
+.link-ico { width:42px;height:42px;border-radius:12px; display:flex; align-items:center; justify-content:center; color:#fff; font-size:18px; }
+.link-ico.guidelines { background: linear-gradient(135deg,#00B894,#55EFC4); }
+.link-ico.policies { background: linear-gradient(135deg,#6C5CE7,#a29bfe); }
+.link-text h4 { font-size:13px; color:#2e2a52; margin-bottom:2px; }
+.link-text p { font-size:11px; color:#6b6b7e; line-height:1.4; }
+.invite-section { background: linear-gradient(135deg, #6C5CE7, #a29bfe); margin: 15px; padding: 20px; border-radius: 12px; color: #fff; cursor: pointer; }
+.invite-section h3 { font-size: 18px; }
+.invite-section p { font-size: 13px; opacity: 0.9; }
+.invite-btn { background: #fff; color: #6C5CE7; padding: 8px 20px; border-radius: 20px; display: inline-block; margin-top: 10px; font-weight: 600; }
+.bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: #fff; display: flex; justify-content: space-around; padding: 10px 0; border-top: 1px solid #eee; z-index: 100; }
+.nav-item { text-align: center; font-size: 11px; color: #888; text-decoration: none; }
+.nav-item i { display: block; font-size: 20px; margin-bottom: 3px; }
+.nav-item.active { color: #6C5CE7; }
+.center-btn { background: #6C5CE7; color: #fff; width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-top: -20px; }
+.content { padding-bottom: 80px; }
+</style>
+</head>
+<body>
+<div class="page-container">
+<div class="content">
+<div class="header">
+<h2>Welcome to Fastpay</h2>
+</div>
+
+<div class="banner-slider">
+<div class="banner-track" id="bannerTrack"></div>
+</div>
+
+<div class="ratio-card" onclick="flipRatio()">
+<div class="ratio-inner" id="ratioInner">
+<div class="ratio-front"><div class="ratio-info"><h3>INR</h3><p>5% profit</p></div><i class="fa fa-arrow-right"></i></div>
+<div class="ratio-back"><div class="ratio-info"><h3>USDT</h3><p>7% profit</p></div><i class="fa fa-arrow-right"></i></div>
+</div>
+</div>
+
+<div class="profit-row">
+<div class="profit-box"><p>Today's profit</p><h3 id="todayProfit">Rs0</h3></div>
+<div class="profit-box"><p>Yesterday</p><h3 id="yesterdayProfit">Rs0</h3></div>
+</div>
+
+<div class="action-row">
+<a href="order.html" class="action-box"><i class="fa fa-arrow-down"></i><p>Buy</p></a>
+<a href="upi.html" class="action-box"><i class="fa fa-arrow-up"></i><p>Sell</p></a>
+<a href="profile.html" class="action-box"><i class="fa fa-wallet"></i><p>Wallet</p><span class="sub-balance" data-wallet-balance>Rs0</span></a>
+</div>
+
+<div class="task-section" id="taskSection">
+<div class="task-banner" onclick="toggleTaskList()">
+<div><h3>Tasks Reward</h3><p>Earn daily</p></div>
+<i class="fa fa-chevron-down" id="taskArrow"></i>
+</div>
+<div class="task-list" id="taskList">
+<div class="task-item"><div class="task-info"><h4>Loading tasks...</h4><p>Please wait</p></div></div>
+</div>
+</div>
+
+<div class="invite-section" onclick="window.location.href='invite-earn.html'">
+<h3>Invite & Earn</h3>
+<p>Invite friends</p>
+</div>
+
+<div class="about-card" onclick="window.location.href='introduction.html'">
+<h3>About Fastpay</h3>
+<p>Fastpay is a secure INR/USDT earnings platform with instant settlement tracking and transparent reward calculations.</p>
+<div class="about-points">
+<div class="about-pill">Real-time Wallet</div>
+<div class="about-pill">Daily Rewards</div>
+<div class="about-pill">UPI + USDT Support</div>
+<div class="about-pill">Quick Settlements</div>
+</div>
+</div>
+
+<div class="link-row">
+<div class="link-card" onclick="window.location.href='important-guidelines.html'">
+<div class="link-ico guidelines"><i class="fa fa-shield"></i></div>
+<div class="link-text">
+<h4>Important Guidelines</h4>
+<p>Order rules, proof upload, and secure UPI tips</p>
+</div>
+</div>
+<div class="link-card" onclick="window.location.href='policies.html'">
+<div class="link-ico policies"><i class="fa fa-file-lines"></i></div>
+<div class="link-text">
+<h4>Policies</h4>
+<p>Read platform terms and policy details</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="bottom-nav">
+<a href="home.html" class="nav-item active"><i class="fa fa-home"></i>Home</a>
+<a href="order.html" class="nav-item"><i class="fa fa-list"></i>Order</a>
+<a href="upi.html" class="nav-item center-btn"><i class="fa fa-plus"></i></a>
+<a href="team.html" class="nav-item"><i class="fa fa-users"></i>Team</a>
+<a href="profile.html" class="nav-item"><i class="fa fa-user"></i>My</a>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../supabase.js/supabase.js"></script>
+<script src="../js/app.js"></script>
+<script>
+var currentBanner = 0;
+var totalBanners = 0;
+var bannerImages = [];
+var sliderInterval = null;
+var hasStarted = false;
+var dailyTasks = [];
+var taskCompletions = [];
+
+document.addEventListener('DOMContentLoaded', async function() {
+    await initSupabase();
+    var userId = (typeof getCurrentUserId === 'function') ? getCurrentUserId() : localStorage.getItem('userId');
+    if (!userId) {
+        window.location.href = 'login.html';
+        return;
+    }
+    loadBannerImages();
+    await refreshDashboard();
+    await loadDailyTasks();
+});
+window.addEventListener('focus', function() { refreshDashboard(); });
+document.addEventListener('visibilitychange', function() {
+    if (!document.hidden) {
+        refreshDashboard();
+        loadDailyTasks();
+    }
+});
+
+function safeNumber(value) {
+    var x = Number(value);
+    return Number.isFinite(x) ? x : 0;
+}
+
+function escapeText(value) {
+    return String(value || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+function svgBannerDataUri(title, bg) {
+    var text = String(title || 'Fastpay');
+    if (text.length > 40) text = text.slice(0, 40) + '...';
+    var color = String(bg || '#6C5CE7');
+    var svg = ''
+        + '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320">'
+        + '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
+        + '<stop offset="0" stop-color="' + color + '"/>'
+        + '<stop offset="1" stop-color="#111827"/>'
+        + '</linearGradient></defs>'
+        + '<rect width="800" height="320" rx="22" fill="url(#g)"/>'
+        + '<circle cx="690" cy="80" r="120" fill="rgba(255,255,255,0.10)"/>'
+        + '<circle cx="740" cy="250" r="160" fill="rgba(255,255,255,0.08)"/>'
+        + '<text x="48" y="170" font-family="Poppins, Arial, sans-serif" font-size="44" font-weight="700" fill="#ffffff">'
+        + escapeText(text)
+        + '</text>'
+        + '<text x="48" y="212" font-family="Poppins, Arial, sans-serif" font-size="18" font-weight="600" fill="rgba(255,255,255,0.85)">Fastpay</text>'
+        + '</svg>';
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+
+async function refreshDashboard() {
+    await loadWalletFromSupabase();
+    await loadProfitData();
+}
+
+async function loadBannerImages() {
+    var track = document.getElementById('bannerTrack');
+    
+    try {
+        if (window.db && typeof window.db.getBanners === 'function') {
+            var result = await window.db.getBanners();
+            if (result.data && result.data.length > 0) {
+                bannerImages = result.data
+                    .filter(function(b) { return b && b.image_url; })
+                    .map(function(b) {
+                        return {
+                            url: String(b.image_url || ''),
+                            title: String(b.title || b.name || 'Fastpay')
+                        };
+                    });
+            }
+        }
+    } catch (e) {
+        console.log('Error:', e);
+    }
+    
+    if (bannerImages.length === 0) {
+        track.innerHTML = '<div class="banner-slide" style="display:flex;align-items:center;justify-content:center;color:#888;font-size:13px;">No active banners configured</div>';
+        totalBanners = 0;
+        return;
+    }
+    
+    totalBanners = bannerImages.length;
+    
+    // Show all 4 banners (no cloning)
+    var html = '';
+    for (var i = 0; i < bannerImages.length; i++) {
+        var item = bannerImages[i];
+        var title = item && item.title ? item.title : 'Fastpay';
+        var url = item && item.url ? item.url : '';
+        // Avoid external placeholder host (often blocked/offline): render a local SVG banner.
+        if (url.indexOf('via.placeholder.com') !== -1) {
+            url = svgBannerDataUri(title, '#6C5CE7');
+        }
+        html += '<div class="banner-slide"><img src="' + url + '" alt="' + escapeText(title) + '"></div>';
+    }
+    track.innerHTML = html;
+
+    // If any banner fails to load, swap to a local SVG so UI stays intact.
+    var imgs = track.querySelectorAll('img');
+    for (var j = 0; j < imgs.length; j++) {
+        imgs[j].addEventListener('error', function() {
+            var t = this.getAttribute('alt') || 'Fastpay';
+            this.src = svgBannerDataUri(t, '#6C5CE7');
+        }, { once: true });
+    }
+    
+    // Start sliding after 3 seconds, showing first banner for longer
+    setTimeout(function() {
+        startSlider();
+    }, 3000);
+}
+
+function startSlider() {
+    if (hasStarted) return;
+    hasStarted = true;
+    
+    currentBanner = 0;
+    
+    sliderInterval = setInterval(function() {
+        currentBanner++;
+        
+        if (currentBanner >= totalBanners) {
+            // Reset to first banner
+            currentBanner = 0;
+        }
+        
+        var track = document.getElementById('bannerTrack');
+        track.style.transform = 'translateX(-' + (currentBanner * 100) + '%)';
+    }, 3500);
+}
+
+async function loadProfitData() {
+    var userId = (typeof getCurrentUserId === 'function') ? getCurrentUserId() : localStorage.getItem('userId');
+    if (!userId) return;
+    try {
+        if (window.db && typeof window.db.getTodayProfit === 'function') {
+            var todayData = await window.db.getTodayProfit(userId);
+            if (todayData && todayData.data) {
+                document.getElementById('todayProfit').textContent = 'Rs' + safeNumber(todayData.data.profit).toLocaleString();
+            }
+        }
+        if (window.db && typeof window.db.getYesterdayProfit === 'function') {
+            var yesterdayData = await window.db.getYesterdayProfit(userId);
+            if (yesterdayData && yesterdayData.data) {
+                document.getElementById('yesterdayProfit').textContent = 'Rs' + safeNumber(yesterdayData.data.profit).toLocaleString();
+            }
+        }
+    } catch (error) {
+        console.error('Error:', error);
+    }
+}
+
+var flipInterval;
+var ratioCard = document.getElementById('ratioInner') ? document.getElementById('ratioInner').parentElement : null;
+if (ratioCard) {
+    flipInterval = setInterval(function() { ratioCard.classList.toggle('flipped'); }, 3000);
+}
+
+function flipRatio() {
+    if (flipInterval) clearInterval(flipInterval);
+    if (ratioCard) {
+        ratioCard.classList.toggle('flipped');
+        setTimeout(function() {
+            window.location.href = ratioCard.classList.contains('flipped') ? 'order.html?tab=usdt' : 'order.html?tab=inr';
+        }, 300);
+    }
+}
+
+function toggleTaskList() {
+    var taskList = document.getElementById('taskList');
+    if (taskList) {
+        taskList.classList.toggle('show');
+    }
+}
+
+function normalizeTask(task) {
+    var name = task.task_name || task.name || task.title || '';
+    var description = task.description || task.details || 'Complete this task to earn reward';
+    var reward = safeNumber(task.reward || task.bonus || 0);
+    var enabled = (typeof task.is_active === 'undefined') ? true : !!task.is_active;
+    return {
+        name: String(name),
+        description: String(description),
+        reward: reward,
+        is_active: enabled
+    };
+}
+
+async function loadDailyTasks() {
+    var list = document.getElementById('taskList');
+    if (!list) return;
+
+    var userId = (typeof getCurrentUserId === 'function') ? getCurrentUserId() : localStorage.getItem('userId');
+    if (!userId) {
+        list.innerHTML = '<div class="task-item"><div class="task-info"><h4>Login required</h4><p>Please login to view tasks</p></div></div>';
+        return;
+    }
+
+    if (!window.db || typeof window.db.getDailyTasks !== 'function') {
+        list.innerHTML = '<div class="task-item"><div class="task-info"><h4>No task source</h4><p>Task table is not configured</p></div></div>';
+        return;
+    }
+
+    const tasksResult = await window.db.getDailyTasks();
+    if (tasksResult.error) {
+        list.innerHTML = '<div class="task-item"><div class="task-info"><h4>Task loading failed</h4><p>Please try again</p></div></div>';
+        return;
+    }
+
+    const normalized = (tasksResult.data || []).map(normalizeTask).filter(function(t) {
+        return t.name && t.reward > 0 && t.is_active;
+    });
+    dailyTasks = normalized;
+
+    if (window.db && typeof window.db.getTaskCompletionsByUserId === 'function') {
+        const done = await window.db.getTaskCompletionsByUserId(userId);
+        taskCompletions = done && done.data ? done.data : [];
+    } else {
+        taskCompletions = [];
+    }
+
+    renderTaskList();
+}
+
+function renderTaskList() {
+    var list = document.getElementById('taskList');
+    if (!list) return;
+
+    // Always show recharge task reward entry (auto-completed on Task Reward page).
+    var html = '';
+    html += '<div class="task-item task-item-link" onclick="window.location.href=\'task-reward.html\'">';
+    html += '<div class="task-info"><h4>Recharge Bonus Tasks</h4><p>Auto bonus credit after successful recharge</p></div>';
+    html += '<button class="task-reward" disabled>Open</button>';
+    html += '</div>';
+
+    if (!dailyTasks.length) {
+        html += '<div class="task-item"><div class="task-info"><h4>No Daily Tasks</h4><p>Admin will add tasks soon</p></div></div>';
+        list.innerHTML = html;
+        return;
+    }
+
+    var today = new Date().toISOString().slice(0, 10);
+    dailyTasks.forEach(function(task, index) {
+        var completed = taskCompletions.some(function(t) {
+            return String(t.task_name || '') === task.name && String(t.completion_date || '').slice(0, 10) === today;
+        });
+        html += '<div class="task-item" data-task-index="' + index + '">';
+        html += '<div class="task-info"><h4>' + escapeText(task.name) + '</h4><p>' + escapeText(task.description) + '</p></div>';
+        html += '<button class="task-reward" data-task-index="' + index + '"' + (completed ? ' disabled' : '') + '>' + (completed ? 'Done' : ('Rs' + task.reward.toLocaleString())) + '</button>';
+        html += '</div>';
+    });
+    list.innerHTML = html;
+
+    list.querySelectorAll('[data-task-index]').forEach(function(el) {
+        el.addEventListener('click', function(event) {
+            event.stopPropagation();
+            var idx = Number(this.getAttribute('data-task-index'));
+            completeTaskByIndex(idx);
+        });
+    });
+}
+
+async function completeTaskByIndex(index) {
+    var task = dailyTasks[index];
+    if (!task) return;
+    await completeTask(task.name, task.reward);
+}
+
+async function completeTask(taskName, reward) {
+    var userId = (typeof getCurrentUserId === 'function') ? getCurrentUserId() : localStorage.getItem('userId');
+    if (!userId) { alert('Please login first'); return; }
+    var today = new Date().toISOString().slice(0, 10);
+
+    var already = taskCompletions.some(function(t) {
+        return String(t.task_name || '') === taskName && String(t.completion_date || '').slice(0, 10) === today;
+    });
+    if (already) {
+        alert('Task already completed today.');
+        return;
+    }
+
+    if (window.db && typeof window.db.completeTask === 'function') {
+        var saved = await window.db.completeTask({ user_id: userId, task_name: taskName, reward: reward, completion_date: today });
+        if (saved.error) {
+            alert('Failed to complete task');
+            return;
+        }
+    }
+
+    if (window.db && typeof window.db.walletDelta === 'function') {
+        const credited = await window.db.walletDelta(userId, reward);
+        if (credited.error) {
+            alert('Task saved but wallet update failed: ' + credited.error);
+            return;
+        }
+    } else if (window.db && typeof window.db.updateWallet === 'function') {
+        var wallet = await window.db.getWalletBalance(userId);
+        var currentBalance = wallet && wallet.data ? safeNumber(wallet.data.balance) : 0;
+        await window.db.updateWallet(userId, currentBalance + safeNumber(reward));
+    }
+
+    taskCompletions.push({ task_name: taskName, completion_date: today, reward: reward });
+    alert('Task completed. You earned Rs' + safeNumber(reward).toLocaleString());
+    await refreshDashboard();
+    renderTaskList();
+}
+</script>
+</body>
+</html>
+

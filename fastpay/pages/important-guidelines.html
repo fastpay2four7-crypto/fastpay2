@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Important Guidelines - Fastpay</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+html,body{height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;}
+body{background:#f5f6fa;color:#333;}
+.page-container{max-width:480px;margin:0 auto;background:#fff;min-height:100vh;padding-bottom:86px;}
+.header{background:linear-gradient(135deg,#6C5CE7,#a29bfe);padding:18px 16px;display:flex;gap:10px;align-items:center;position:sticky;top:0;z-index:100;}
+.header a{color:#fff;font-size:20px;text-decoration:none;}
+.header h2{color:#fff;font-size:16px;font-weight:800;}
+.subhead{padding:14px 15px 6px;color:#6b6b7e;font-size:12px;line-height:1.6;}
+.content{padding:0 15px 15px;}
+.card{background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,0.08);padding:16px;margin-bottom:12px;border:1px solid #f1f1ff;}
+.card-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.card-title h3{font-size:14px;color:#2e2a52;}
+.badge{font-size:11px;font-weight:800;color:#6C5CE7;background:rgba(108,92,231,0.10);border:1px solid rgba(108,92,231,0.15);padding:5px 10px;border-radius:999px;}
+.card p{font-size:12px;color:#6b6b7e;line-height:1.6;}
+.list{margin-top:10px;padding-left:18px;}
+.list li{font-size:12px;color:#5f6072;line-height:1.6;margin-bottom:6px;}
+.note{margin-top:10px;background:rgba(253,203,110,0.18);border:1px solid rgba(253,203,110,0.35);border-radius:12px;padding:12px;font-size:12px;color:#6a4f00;line-height:1.6;}
+.rows{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px;}
+.row{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:12px;border:1px solid #eee;background:#fafbff;}
+.row .icon{width:28px;height:28px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;}
+.row.good .icon{background:rgba(0,184,148,0.12);color:#00B894;border:1px solid rgba(0,184,148,0.20);}
+.row.bad .icon{background:rgba(255,82,82,0.12);color:#ff5252;border:1px solid rgba(255,82,82,0.20);}
+.row .text{flex:1;}
+.row .text b{color:#2e2a52;}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;}
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #eee;z-index:100;}
+.nav-item{text-align:center;color:#888;font-size:11px;text-decoration:none;}
+.nav-item i{font-size:20px;display:block;margin-bottom:3px;}
+.nav-item.active{color:#6C5CE7;}
+.center-btn{background:linear-gradient(135deg,#6C5CE7,#a29bfe);color:#fff;width:45px;height:45px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-top:-20px;}
+</style>
+</head>
+<body>
+<div class="page-container">
+<div class="header">
+<a href="#" onclick="goBack(event)"><i class="fa fa-arrow-left"></i></a>
+<h2>Important Guidelines</h2>
+</div>
+
+<div class="subhead">
+Follow these rules to keep your orders safe, avoid delays, and ensure your rewards are credited smoothly.
+</div>
+
+<div class="content">
+<div class="card">
+<div class="card-title">
+<h3>1. Complete Buy Orders On Time</h3>
+<span class="badge">Time Limit</span>
+</div>
+<p>After you click <b>Buy</b>, complete the payment within the required time limit. If the timer expires, your order may be cancelled automatically.</p>
+<ul class="list">
+<li>Pay the exact amount shown on the voucher.</li>
+<li>Do not wait until the last minute; network issues can cause delays.</li>
+<li>If you started an order, finish it before starting another one.</li>
+</ul>
+</div>
+
+<div class="card">
+<div class="card-title">
+<h3>2. Upload Screenshot + UTR After Payment</h3>
+<span class="badge">Proof Required</span>
+</div>
+<p>After you complete payment, upload a clear payment screenshot and enter the correct <b>UTR / Transaction ID</b> to avoid verification issues.</p>
+<ul class="list">
+<li>Screenshot must show amount, date/time, and transaction status.</li>
+<li>UTR must match the payment; do not reuse old UTR numbers.</li>
+</ul>
+<div class="note">
+If you enter the wrong UTR or upload an unclear screenshot, your processing time can increase.
+</div>
+</div>
+
+<div class="card">
+<div class="card-title">
+<h3>3. Do Not Cancel After Paying</h3>
+<span class="badge">Avoid Loss</span>
+</div>
+<p>Do not cancel an order after you have already paid. Cancelling after payment can cause settlement problems and may delay your balance credit.</p>
+<ul class="list">
+<li>Only cancel if you have <b>not</b> made payment.</li>
+<li>If you already paid, submit screenshot + UTR and wait for confirmation.</li>
+</ul>
+</div>
+
+<div class="card">
+<div class="card-title">
+<h3>4. Use Multiple UPI IDs</h3>
+<span class="badge">Risk Control</span>
+</div>
+<p>We recommend using multiple UPI IDs for transactions. This helps reduce bank risk, avoids account limits, and can speed up processing.</p>
+<ul class="list">
+<li>Rotate UPI IDs for large volume transactions.</li>
+<li>Keep at least 2 to 3 active UPI IDs if possible.</li>
+</ul>
+</div>
+
+<div class="card">
+<div class="card-title">
+<h3>5. Do Not Use Phone Number As UPI ID</h3>
+<span class="badge">Security</span>
+</div>
+<p>For better security, use an alphanumeric UPI ID instead of your phone number. Alphanumeric IDs are harder to guess and reduce privacy risk.</p>
+
+<div class="rows">
+<div class="row good">
+<div class="icon"><i class="fa fa-check"></i></div>
+<div class="text">
+<p><b>Correct Examples</b></p>
+<p class="mono">name123@ybl</p>
+<p class="mono">user789@airtel</p>
+</div>
+</div>
+
+<div class="row bad">
+<div class="icon"><i class="fa fa-times"></i></div>
+<div class="text">
+<p><b>Incorrect Formats</b></p>
+<p class="mono">9876543210@ybl</p>
+<p class="mono">+91-9876543210@upi</p>
+</div>
+</div>
+</div>
+
+<div class="note">
+Tip: Prefer short, readable, and unique UPI IDs and avoid exposing personal phone numbers.
+</div>
+</div>
+</div>
+
+<div class="bottom-nav">
+<a href="home.html" class="nav-item"><i class="fa fa-home"></i><span>Home</span></a>
+<a href="order.html" class="nav-item"><i class="fa fa-list"></i><span>Order</span></a>
+<a href="upi.html" class="nav-item center-btn"><i class="fa fa-plus"></i></a>
+<a href="team.html" class="nav-item"><i class="fa fa-users"></i><span>Team</span></a>
+<a href="profile.html" class="nav-item"><i class="fa fa-user"></i><span>My</span></a>
+</div>
+</div>
+
+<script>
+function goBack(event) {
+    if (event) event.preventDefault();
+    if (window.history && window.history.length > 1) {
+        window.history.back();
+        return;
+    }
+    window.location.href = 'home.html';
+}
+</script>
+</body>
+</html>

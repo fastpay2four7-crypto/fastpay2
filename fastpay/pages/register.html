@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register - Fastpay</title>
+ 
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#6C5CE7,#a29bfe);
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.page-container{
+max-width:400px;
+width:100%;
+padding:20px;
+}
+
+.register-card{
+background:#fff;
+border-radius:20px;
+padding:35px;
+box-shadow:0 10px 40px rgba(0,0,0,0.2);
+}
+
+.logo{
+text-align:center;
+margin-bottom:25px;
+}
+
+.logo h1{
+color:#6C5CE7;
+font-size:32px;
+margin-bottom:5px;
+}
+
+.logo p{
+color:#888;
+font-size:14px;
+}
+
+.form-group{
+margin-bottom:18px;
+}
+
+.form-group label{
+display:block;
+font-size:14px;
+color:#333;
+margin-bottom:8px;
+font-weight:500;
+}
+
+.form-group input{
+width:100%;
+padding:14px 15px;
+border:2px solid #eee;
+border-radius:12px;
+font-size:15px;
+transition:all 0.3s;
+}
+
+.form-group input:focus{
+outline:none;
+border-color:#6C5CE7;
+}
+
+.form-group .input-icon{
+position:relative;
+}
+
+.form-group .input-icon i{
+position:absolute;
+left:15px;
+top:50%;
+transform:translateY(-50%);
+color:#888;
+}
+
+.form-group .input-icon input{
+padding-left:45px;
+}
+
+.form-row{
+display:flex;
+gap:15px;
+}
+
+.form-row .form-group{
+flex:1;
+}
+
+.register-btn{
+width:100%;
+padding:15px;
+background:linear-gradient(135deg,#6C5CE7,#a29bfe);
+color:#fff;
+border:none;
+border-radius:12px;
+font-size:16px;
+font-weight:600;
+cursor:pointer;
+transition:transform 0.3s;
+}
+
+.register-btn:hover{
+transform:scale(1.02);
+}
+
+.register-btn:disabled{
+opacity:0.7;
+cursor:not-allowed;
+}
+
+.terms{
+display:flex;
+align-items:flex-start;
+gap:10px;
+margin-bottom:20px;
+}
+
+.terms input{
+margin-top:3px;
+}
+
+.terms label{
+font-size:12px;
+color:#666;
+line-height:1.5;
+}
+
+.terms a{
+color:#6C5CE7;
+text-decoration:none;
+}
+
+.login-link{
+text-align:center;
+margin-top:20px;
+}
+
+.login-link p{
+color:#888;
+font-size:14px;
+}
+
+.login-link a{
+color:#6C5CE7;
+text-decoration:none;
+font-weight:600;
+}
+
+.error-msg{
+background:#ff5252;
+color:#fff;
+padding:12px;
+border-radius:8px;
+font-size:13px;
+margin-bottom:15px;
+display:none;
+}
+
+.success-msg{
+background:#00B894;
+color:#fff;
+padding:12px;
+border-radius:8px;
+font-size:13px;
+margin-bottom:15px;
+display:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="page-container">
+
+<div class="register-card">
+
+<div class="logo">
+<h1><i class="fa fa-wallet"></i> Fastpay</h1>
+<p>Create your account to get started</p>
+</div>
+
+<div class="error-msg" id="errorMsg"></div>
+<div class="success-msg" id="successMsg"></div>
+
+<form id="registerForm" onsubmit="handleRegister(event)">
+
+<div class="form-group">
+<label>Full Name</label>
+<div class="input-icon">
+<i class="fa fa-user"></i>
+<input type="text" id="regName" placeholder="Enter your full name" required>
+</div>
+</div>
+
+<div class="form-group">
+<label>Phone Number</label>
+<div class="input-icon">
+<i class="fa fa-phone"></i>
+<input type="tel" id="regPhone" placeholder="Enter phone number" required>
+</div>
+</div>
+
+<div class="form-group">
+<label>Email</label>
+<div class="input-icon">
+<i class="fa fa-envelope"></i>
+<input type="email" id="regEmail" placeholder="Enter email address" required>
+</div>
+</div>
+
+<div class="form-group">
+<label>Password</label>
+<div class="input-icon">
+<i class="fa fa-lock"></i>
+<input type="password" id="regPassword" placeholder="Create password" required>
+</div>
+</div>
+
+<div class="form-group">
+<label>Confirm Password</label>
+<div class="input-icon">
+<i class="fa fa-lock"></i>
+<input type="password" id="regConfirmPassword" placeholder="Confirm password" required>
+</div>
+</div>
+
+<div class="form-group">
+<label>Referral Code (Optional)</label>
+<div class="input-icon">
+<i class="fa fa-user-plus"></i>
+<input type="text" id="regReferral" placeholder="Enter referral code">
+</div>
+</div>
+
+<div class="terms">
+<input type="checkbox" id="termsCheck" required>
+<label for="termsCheck">
+I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+</label>
+</div>
+
+<button type="submit" class="register-btn" id="registerBtn">
+<i class="fa fa-user-plus"></i> Register
+</button>
+
+</form>
+
+<div class="login-link">
+<p>Already have an account? <a href="login.html">Login Now</a></p>
+</div>
+
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../supabase.js/supabase.js"></script>
+<script src="../js/app.js"></script>
+<script>
+
+async function hashPassword(rawPassword) {
+    const enc = new TextEncoder().encode(rawPassword);
+    const hashBuffer = await crypto.subtle.digest('SHA-256', enc);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+    return 'sha256:' + hashHex;
+}
+
+function makeReferralCode() {
+    const part = Math.random().toString(36).slice(2, 8).toUpperCase();
+    return 'FP' + part;
+}
+
+async function generateUniqueReferralCode() {
+    for (let i = 0; i < 8; i++) {
+        const candidate = makeReferralCode();
+        if (window.db && typeof window.db.getUserByReferralCode === 'function') {
+            const { data } = await window.db.getUserByReferralCode(candidate);
+            if (!data) return candidate;
+        } else {
+            return candidate;
+        }
+    }
+    return 'FP' + Date.now().toString().slice(-8);
+}
+
+// Register function with Supabase
+async function handleRegister(event) {
+    event.preventDefault();
+    
+    const name = document.getElementById('regName').value;
+    const phone = document.getElementById('regPhone').value;
+    const email = document.getElementById('regEmail').value.trim().toLowerCase();
+    const password = document.getElementById('regPassword').value;
+    const confirmPassword = document.getElementById('regConfirmPassword').value;
+    const referral = document.getElementById('regReferral').value.trim().toUpperCase();
+    const registerBtn = document.getElementById('registerBtn');
+    
+    // Validate
+    if (name.length < 2) {
+        showError('Please enter your full name');
+        return;
+    }
+    
+    if (phone.length < 10) {
+        showError('Please enter a valid phone number (minimum 10 digits)');
+        return;
+    }
+    
+    if (!email.includes('@')) {
+        showError('Please enter a valid email address');
+        return;
+    }
+    
+    if (password.length < 6) {
+        showError('Password must be at least 6 characters');
+        return;
+    }
+    
+    if (password !== confirmPassword) {
+        showError('Passwords do not match');
+        return;
+    }
+    
+    // Show loading
+    registerBtn.disabled = true;
+    registerBtn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Creating account...';
+    
+    try {
+        // Initialize Supabase
+        await initSupabase();
+        
+        // Check if phone already exists
+        const { data: existingPhone } = await window.db.getUserByPhone(phone);
+        if (existingPhone) {
+            showError('Phone number already registered');
+            registerBtn.disabled = false;
+            registerBtn.innerHTML = '<i class="fa fa-user-plus"></i> Register';
+            return;
+        }
+        
+        // Check if email already exists
+        const { data: existingEmail } = await window.db.getUserByEmail(email);
+        if (existingEmail) {
+            showError('Email already registered');
+            registerBtn.disabled = false;
+            registerBtn.innerHTML = '<i class="fa fa-user-plus"></i> Register';
+            return;
+        }
+
+        if (referral) {
+            const { data: referralOwner } = await window.db.getUserByReferralCode(referral);
+            if (!referralOwner) {
+                showError('Invalid referral code');
+                registerBtn.disabled = false;
+                registerBtn.innerHTML = '<i class="fa fa-user-plus"></i> Register';
+                return;
+            }
+        }
+
+        const referralCode = await generateUniqueReferralCode();
+        const passwordHash = await hashPassword(password);
+        
+        // Create new user object (schema handles id, created_at)
+        const newUser = {
+            name: name,
+            phone: phone,
+            email: email,
+            password: passwordHash,
+            referral_code: referralCode,
+            referred_by: referral || null,
+            wallet_balance: 0
+        };
+        
+        // Save user to Supabase
+        const { data: user, error } = await window.db.createUser(newUser);
+        
+        if (error) {
+            console.error('Error creating user:', error);
+            showError('Failed to create account. Please try again.');
+            registerBtn.disabled = false;
+            registerBtn.innerHTML = '<i class="fa fa-user-plus"></i> Register';
+            return;
+        }
+        
+        const userId = user.id || user[0]?.id;
+        
+        // Create wallet only when not auto-created by DB trigger.
+        const { data: existingWallet } = await window.db.getWalletBalance(userId);
+        if (!existingWallet) {
+            await window.db.createWallet({
+                user_id: userId,
+                balance: 0
+            });
+        }
+        
+        // Save to localStorage for session
+        const sessionUser = { ...(user || newUser), id: userId };
+        localStorage.setItem('currentUser', JSON.stringify(sessionUser));
+        localStorage.setItem('userId', userId);
+        
+        showSuccess('Account created successfully! Redirecting...');
+        setTimeout(() => {
+            window.location.href = 'home.html';
+        }, 1500);
+        
+    } catch (err) {
+        console.error('Registration error:', err);
+        showError('Connection error. Please try again.');
+        registerBtn.disabled = false;
+        registerBtn.innerHTML = '<i class="fa fa-user-plus"></i> Register';
+    }
+}
+
+function showError(msg) {
+    const errorMsg = document.getElementById('errorMsg');
+    errorMsg.textContent = msg;
+    errorMsg.style.display = 'block';
+    setTimeout(() => { errorMsg.style.display = 'none'; }, 3000);
+}
+
+function showSuccess(msg) {
+    const successMsg = document.getElementById('successMsg');
+    successMsg.textContent = msg;
+    successMsg.style.display = 'block';
+    setTimeout(() => { successMsg.style.display = 'none'; }, 3000);
+}
+
+// Check if already logged in
+document.addEventListener('DOMContentLoaded', async function() {
+    await initSupabase();
+    // Support invitation links: register.html?ref=FPXXXXXX
+    try {
+        const ref = new URLSearchParams(window.location.search).get('ref');
+        const refInput = document.getElementById('regReferral');
+        if (ref && refInput && !refInput.value) {
+            refInput.value = String(ref).trim().toUpperCase();
+        }
+    } catch (e) {}
+    const currentUser = localStorage.getItem('currentUser');
+    if (currentUser) {
+        window.location.href = 'home.html';
+    }
+});
+
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All Orders - Fastpay</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:#f5f6fa;color:#333;}
+.page-container{max-width:480px;margin:auto;min-height:100vh;background:#fff;box-shadow:0 0 20px rgba(0,0,0,0.1);}
+.header{background:linear-gradient(135deg,#6C5CE7,#a29bfe);padding:20px;display:flex;justify-content:space-between;align-items:center;}
+.header h2{color:#fff;font-size:20px;}
+.header a{color:#fff;font-size:20px;}
+.tabs{display:flex;gap:10px;padding:15px;background:white;}
+.tab{flex:1;padding:10px;border-radius:25px;border:none;background:#eee;font-weight:600;cursor:pointer;text-align:center;}
+.tab.active{background:linear-gradient(135deg,#6C5CE7,#a29bfe);color:white;}
+.orders-section{padding:15px;padding-top:0;}
+.order-card{background:#fff;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,0.08);margin-bottom:12px;overflow:hidden;}
+.order-header{display:flex;justify-content:space-between;align-items:center;padding:12px 15px;background:linear-gradient(135deg,#6C5CE7,#a29bfe);color:#fff;}
+.order-id{font-size:12px;font-weight:600;}
+.order-status{font-size:11px;padding:3px 8px;border-radius:10px;background:#fff;color:#6C5CE7;font-weight:600;}
+.order-status.completed{background:rgba(0,184,148,0.15);color:#00B894;}
+.order-status.pending{background:rgba(253,203,110,0.3);color:#f39c12;}
+.order-status.paid{background:rgba(0,184,148,0.15);color:#00B894;}
+.order-status.cancelled{background:rgba(255,82,82,0.15);color:#ff5252;}
+.order-details{padding:15px;}
+.order-row{display:flex;justify-content:space-between;margin-bottom:8px;}
+.order-row:last-child{margin-bottom:0;}
+.order-label{font-size:13px;color:#888;}
+.order-value{font-size:13px;font-weight:600;}
+.empty-state{text-align:center;padding:50px 20px;}
+.empty-state i{font-size:60px;color:#ddd;margin-bottom:15px;}
+.empty-state h3{font-size:18px;color:#333;margin-bottom:8px;}
+.empty-state p{font-size:14px;color:#888;}
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #eee;}
+.nav-item{text-align:center;color:#888;font-size:11px;text-decoration:none;}
+.nav-item i{font-size:20px;display:block;margin-bottom:3px;}
+.nav-item.active{color:#6C5CE7;}
+.center-btn{background:#6C5CE7;color:#fff;width:45px;height:45px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-top:-20px;}
+</style>
+</head>
+<body>
+<div class="page-container">
+<div class="header">
+<a href="profile.html"><i class="fa fa-arrow-left"></i></a>
+<h2>All Orders</h2>
+<div></div>
+</div>
+<div class="tabs">
+<button class="tab active" onclick="filterOrders('all', event)">All</button>
+<button class="tab" onclick="filterOrders('paid', event)">Completed</button>
+<button class="tab" onclick="filterOrders('pending', event)">Pending</button>
+</div>
+<div class="orders-section">
+<div id="ordersList">
+<div style="text-align:center;padding:30px;color:#888;">Loading...</div>
+</div>
+</div>
+</div>
+<div class="bottom-nav">
+<a href="home.html" class="nav-item"><i class="fa fa-home"></i><span>Home</span></a>
+<a href="order.html" class="nav-item"><i class="fa fa-list"></i><span>Order</span></a>
+<a href="upi.html" class="nav-item center-btn"><i class="fa fa-plus"></i></a>
+<a href="team.html" class="nav-item"><i class="fa fa-users"></i><span>Team</span></a>
+<a href="profile.html" class="nav-item active"><i class="fa fa-user"></i><span>My</span></a>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../supabase.js/supabase.js"></script>
+<script src="../js/app.js"></script>
+<script>
+let allTransactions = [];
+let currentFilter = "all";
+
+document.addEventListener("DOMContentLoaded", async function () {
+    await initSupabase();
+    await loadAllOrders();
+});
+
+async function loadAllOrders() {
+    const userId = localStorage.getItem("userId");
+    if (!userId) {
+        document.getElementById("ordersList").innerHTML = '<p style="color:#888;text-align:center;padding:30px;">Please login first</p>';
+        return;
+    }
+
+    const result = await loadTransactionHistory();
+    if (result.error) {
+        document.getElementById("ordersList").innerHTML = '<p style="color:#ff5252;text-align:center;padding:30px;">Error loading history</p>';
+        return;
+    }
+    allTransactions = result.data || [];
+    renderOrders();
+}
+
+function filterOrders(filter, event) {
+    currentFilter = filter;
+    document.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
+    if (event && event.target) event.target.classList.add("active");
+    renderOrders();
+}
+
+function prettyType(type) {
+    if (type === "order_payment") return "Order Payment";
+    if (type === "deposit") return "Deposit";
+    if (type === "withdraw") return "Withdraw";
+    return type || "Transaction";
+}
+
+function typeStyle(type) {
+    if (type === "withdraw") return { icon: "fa-upload", color: "#ff5252" };
+    if (type === "deposit") return { icon: "fa-download", color: "#00B894" };
+    return { icon: "fa-download", color: "#6C5CE7" };
+}
+
+function renderOrders() {
+    const container = document.getElementById("ordersList");
+    let filtered = allTransactions.slice();
+    if (currentFilter !== "all") {
+        filtered = filtered.filter((tx) => {
+            const raw = String(tx.raw_status || tx.status || "").toLowerCase();
+            const st = raw === "pending_verification" ? "pending" : String(tx.status || raw || "").toLowerCase();
+            return st === currentFilter;
+        });
+    }
+
+    if (filtered.length === 0) {
+        container.innerHTML = '<div class="empty-state"><i class="fa fa-list"></i><h3>No Transactions</h3><p>No records found for this filter</p></div>';
+        return;
+    }
+
+    let html = "";
+    filtered.forEach((tx) => {
+        const raw = String(tx.raw_status || tx.status || "pending").toLowerCase();
+        const status = raw === "pending_verification" ? "pending" : String(tx.status || raw || "pending").toLowerCase();
+        const rowType = String(tx.type || "order_payment").toLowerCase();
+        const style = typeStyle(rowType);
+        const dateStr = new Date(tx.created_at).toLocaleDateString();
+
+        html += '<div class="order-card">';
+        html += '<div class="order-header">';
+        html += '<div class="order-id">#' + tx.id + '</div>';
+        html += '<div class="order-status ' + status + '">' + status.charAt(0).toUpperCase() + status.slice(1) + '</div>';
+        html += '</div>';
+        html += '<div class="order-details">';
+        html += '<div class="order-row"><span class="order-label">Type</span><span class="order-value" style="color:' + style.color + ';font-weight:700;"><i class="fa ' + style.icon + '"></i> ' + prettyType(rowType) + '</span></div>';
+        html += '<div class="order-row"><span class="order-label">Amount</span><span class="order-value" style="color:' + style.color + ';font-weight:700;font-size:16px;">Rs' + Number(tx.amount || 0).toLocaleString() + '</span></div>';
+        html += '<div class="order-row"><span class="order-label">Order ID</span><span class="order-value">' + (tx.order_id || '-') + '</span></div>';
+        html += '<div class="order-row"><span class="order-label">Date</span><span class="order-value">' + dateStr + '</span></div>';
+        html += '</div>';
+        html += '</div>';
+    });
+
+    container.innerHTML = html;
+}
+</script>
+</body>
+</html>

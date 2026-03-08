@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add UPI Account - Fastpay</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+html, body { width: 100%; }
+
+body{
+background:#f5f6fa;
+color:#333;
+overflow-x: hidden;
+}
+
+.page-container{
+max-width:480px;
+margin:0 auto;
+min-height: 100vh;
+background:#fff;
+box-shadow:0 0 20px rgba(0,0,0,0.1);
+padding-bottom: 120px;
+}
+
+/* HEADER */
+
+.header{
+background:linear-gradient(135deg,#6C5CE7,#a29bfe);
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.header h2{
+color:#fff;
+font-size:20px;
+}
+
+.header a{
+color:#fff;
+font-size:20px;
+}
+
+/* PROVIDER SELECTION */
+
+.provider-section{
+padding:15px;
+}
+
+.section-title{
+font-size:16px;
+font-weight:600;
+margin-bottom:15px;
+color:#333;
+}
+
+.provider-grid{
+display:grid;
+grid-template-columns:repeat(3, 1fr);
+gap:12px;
+}
+
+.provider-card{
+background:#fff;
+border-radius:12px;
+box-shadow:0 2px 10px rgba(0,0,0,0.08);
+padding:15px;
+text-align:center;
+cursor:pointer;
+transition:all 0.3s;
+border:2px solid transparent;
+}
+
+.provider-card:hover{
+transform:translateY(-3px);
+box-shadow:0 5px 15px rgba(108,92,231,0.2);
+}
+
+.provider-card.selected{
+border-color:#6C5CE7;
+background:rgba(108,92,231,0.05);
+}
+
+.provider-icon{
+width:50px;
+height:50px;
+border-radius:12px;
+background:#f5f6fa;
+display:flex;
+align-items:center;
+justify-content:center;
+margin:0 auto 10px;
+}
+
+.provider-icon i{
+font-size:24px;
+color:#6C5CE7;
+}
+
+.provider-icon img{
+width:100%;
+height:100%;
+object-fit:contain;
+border-radius:10px;
+}
+
+.provider-card h4{
+font-size:13px;
+color:#333;
+}
+
+/* UPI FORM */
+
+.upi-form{
+padding:15px;
+display:none;
+}
+
+.upi-form.show{
+display:block;
+}
+
+.form-group{
+margin-bottom:20px;
+}
+
+.form-group label{
+display:block;
+margin-bottom:8px;
+color:#666;
+font-size:14px;
+font-weight:500;
+}
+
+.form-group input{
+width:100%;
+padding:14px;
+border:2px solid #eee;
+border-radius:12px;
+font-size:14px;
+transition:border-color 0.3s;
+}
+
+.form-group input:focus{
+outline:none;
+border-color:#6C5CE7;
+}
+
+.form-group input[type="file"]{
+padding:10px;
+border:2px dashed #ddd;
+border-radius:12px;
+background:#fafafa;
+}
+
+/* QR PREVIEW */
+
+.qr-preview{
+text-align:center;
+margin-bottom:20px;
+display:none;
+}
+
+.qr-preview.show{
+display:block;
+}
+
+.qr-preview img{
+max-width:150px;
+max-height:150px;
+border-radius:12px;
+border:3px solid #6C5CE7;
+}
+
+/* TOGGLES */
+
+.toggle-options{
+display:flex;
+gap:15px;
+margin-bottom:20px;
+}
+
+.toggle-option{
+flex:1;
+background:#fff;
+border-radius:12px;
+box-shadow:0 2px 10px rgba(0,0,0,0.08);
+padding:15px;
+text-align:center;
+cursor:pointer;
+transition:all 0.3s;
+border:2px solid transparent;
+}
+
+.toggle-option.active{
+border-color:#6C5CE7;
+background:rgba(108,92,231,0.05);
+}
+
+.toggle-option i{
+font-size:24px;
+color:#6C5CE7;
+margin-bottom:8px;
+}
+
+.toggle-option h4{
+font-size:14px;
+color:#333;
+}
+
+.toggle-option p{
+font-size:11px;
+color:#888;
+margin-top:4px;
+}
+
+/* SUBMIT BUTTON */
+
+.submit-btn{
+width:100%;
+background:linear-gradient(135deg,#6C5CE7,#a29bfe);
+color:#fff;
+border:none;
+padding:18px;
+border-radius:30px;
+font-size:16px;
+font-weight:700;
+cursor:pointer;
+box-shadow:0 5px 20px rgba(108,92,231,0.4);
+transition:transform 0.3s, box-shadow 0.3s;
+}
+
+.submit-btn:hover{
+transform:scale(1.02);
+box-shadow:0 8px 25px rgba(108,92,231,0.5);
+}
+
+.submit-btn:disabled{
+background:#ccc;
+cursor:not-allowed;
+transform:none;
+box-shadow:none;
+}
+
+/* BACK BUTTON */
+
+.back-btn{
+background:transparent;
+color:#666;
+border:none;
+padding:12px;
+font-size:14px;
+cursor:pointer;
+display:flex;
+align-items:center;
+gap:8px;
+margin-bottom:10px;
+}
+
+.back-btn:hover{
+color:#6C5CE7;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="page-container">
+
+<!-- HEADER -->
+
+<div class="header">
+<a href="upi.html"><i class="fa fa-arrow-left"></i></a>
+<h2>Add UPI Account</h2>
+<div></div>
+</div>
+
+<!-- PROVIDER SELECTION -->
+
+<div class="provider-section" id="providerSection">
+<div class="section-title">Select Payment Provider</div>
+
+<div class="provider-grid">
+
+<div class="provider-card" onclick="selectProvider('Paytm')">
+<div class="provider-icon">
+<i class="fa fa-wallet"></i>
+</div>
+<h4>Paytm</h4>
+</div>
+
+<div class="provider-card" onclick="selectProvider('PhonePe')">
+<div class="provider-icon">
+<i class="fa fa-mobile"></i>
+</div>
+<h4>PhonePe</h4>
+</div>
+
+<div class="provider-card" onclick="selectProvider('Airtel')">
+<div class="provider-icon">
+<i class="fa fa-plane"></i>
+</div>
+<h4>Airtel</h4>
+</div>
+
+<div class="provider-card" onclick="selectProvider('MobiKwik')">
+<div class="provider-icon">
+<i class="fa fa-bolt"></i>
+</div>
+<h4>MobiKwik</h4>
+</div>
+
+<div class="provider-card" onclick="selectProvider('Freecharge')">
+<div class="provider-icon">
+<i class="fa fa-bolt"></i>
+</div>
+<h4>Freecharge</h4>
+</div>
+
+<div class="provider-card" onclick="selectProvider('Google Pay')">
+<div class="provider-icon">
+<i class="fa fa-google"></i>
+</div>
+<h4>Google Pay</h4>
+</div>
+
+<div class="provider-card" onclick="selectProvider('Amazon Pay')">
+<div class="provider-icon">
+<i class="fa fa-amazon"></i>
+</div>
+<h4>Amazon Pay</h4>
+</div>
+
+<div class="provider-card" onclick="selectProvider('BHIM')">
+<div class="provider-icon">
+<i class="fa fa-indian-rupee"></i>
+</div>
+<h4>BHIM</h4>
+</div>
+
+<div class="provider-card" onclick="selectProvider('Other')">
+<div class="provider-icon">
+<i class="fa fa-university"></i>
+</div>
+<h4>Other</h4>
+</div>
+
+</div>
+</div>
+
+<!-- UPI FORM -->
+
+<div class="upi-form" id="upiForm">
+
+<button class="back-btn" onclick="showProviders()">
+<i class="fa fa-arrow-left"></i> Back to Providers
+</button>
+
+<div class="section-title" id="selectedProviderTitle">Add Paytm Account</div>
+
+<!-- Enable Sell/Buy Toggles -->
+<div class="toggle-options">
+
+<div class="toggle-option active" id="sellOption" onclick="toggleType('sell')">
+<i class="fa fa-arrow-up"></i>
+<h4>Sell</h4>
+<p>Receive payments</p>
+</div>
+
+<div class="toggle-option active" id="buyOption" onclick="toggleType('buy')">
+<i class="fa fa-arrow-down"></i>
+<h4>Buy</h4>
+<p>Make payments</p>
+</div>
+
+</div>
+
+<!-- UPI ID Input -->
+<div class="form-group">
+<label>UPI ID</label>
+<input type="text" id="upiId" placeholder="example@upi">
+</div>
+
+<!-- Phone Number Input -->
+<div class="form-group">
+<label>Phone Number (Optional)</label>
+<input type="tel" id="phoneNumber" placeholder="+91 9876543210">
+</div>
+
+<!-- QR Code Upload -->
+<div class="form-group">
+<label>Upload QR Code (Optional)</label>
+<input type="file" id="qrCodeFile" accept="image/*" onchange="previewQR(event)">
+</div>
+
+<!-- QR Preview -->
+<div class="qr-preview" id="qrPreview">
+<img id="qrImagePreview" src="" alt="QR Code Preview">
+</div>
+
+<!-- Submit Button -->
+<button class="submit-btn" onclick="saveUPIAccount()">
+<i class="fa fa-check"></i> Save UPI Account
+</button>
+
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../supabase.js/supabase.js"></script>
+<script src="../js/app.js"></script>
+
+<script>
+
+// Selected provider
+let selectedProvider = null;
+let enableSell = true;
+let enableBuy = true;
+
+// Select a payment provider
+function selectProvider(provider) {
+    selectedProvider = provider;
+    
+    // Update UI
+    document.querySelectorAll('.provider-card').forEach(card => {
+        card.classList.remove('selected');
+        if (card.querySelector('h4').textContent === provider) {
+            card.classList.add('selected');
+        }
+    });
+    
+    // Show form
+    document.getElementById('selectedProviderTitle').textContent = 'Add ' + provider + ' Account';
+    document.getElementById('providerSection').style.display = 'none';
+    document.getElementById('upiForm').classList.add('show');
+}
+
+// Show providers selection
+function showProviders() {
+    selectedProvider = null;
+    document.getElementById('providerSection').style.display = 'block';
+    document.getElementById('upiForm').classList.remove('show');
+    
+    // Reset selection
+    document.querySelectorAll('.provider-card').forEach(card => {
+        card.classList.remove('selected');
+    });
+}
+
+// Toggle between Sell and Buy
+function toggleType(type) {
+    if (type === 'sell') {
+        enableSell = !enableSell;
+        document.getElementById('sellOption').classList.toggle('active', enableSell);
+    } else {
+        enableBuy = !enableBuy;
+        document.getElementById('buyOption').classList.toggle('active', enableBuy);
+    }
+}
+
+// Preview QR code
+function previewQR(event) {
+    const file = event.target.files[0];
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            document.getElementById('qrImagePreview').src = e.target.result;
+            document.getElementById('qrPreview').classList.add('show');
+        };
+        reader.readAsDataURL(file);
+    }
+}
+
+// Save UPI Account to Supabase
+async function saveUPIAccount() {
+    const upiId = document.getElementById('upiId').value.trim();
+    const phone = document.getElementById('phoneNumber').value.trim();
+    const qrCode = document.getElementById('qrImagePreview').src;
+    
+    if (!upiId) {
+        alert('Please enter your UPI ID');
+        return;
+    }
+    
+    if (!selectedProvider) {
+        alert('Please select a payment provider');
+        return;
+    }
+    
+    if (!enableSell && !enableBuy) {
+        alert('Please enable at least one option (Sell or Buy)');
+        return;
+    }
+    
+    // Get user ID
+    const userId = localStorage.getItem('userId');
+    if (!userId) {
+        alert('Please login first');
+        window.location.href = 'login.html';
+        return;
+    }
+    
+    // Create account object for Supabase
+    const account = {
+        id: 'upi_' + Date.now(),
+        user_id: userId,
+        provider: selectedProvider,
+        upi_id: upiId,
+        phone: phone || null,
+        qr_code_url: qrCode && qrCode !== window.location.href ? qrCode : null,
+        sell_enabled: enableSell,
+        buy_enabled: enableBuy,
+        is_active: true,
+        created_at: new Date().toISOString()
+    };
+    
+    // Save to Supabase
+    try {
+        if (window.db && typeof window.db.createUPIAccount === 'function') {
+            const { data, error } = await window.db.createUPIAccount(account);
+            
+            if (error) {
+                alert('Error saving UPI account: ' + error.message);
+                return;
+            }
+            
+            console.log('UPI Account saved to Supabase:', data);
+            alert('UPI Account added successfully!');
+            window.location.href = 'upi.html';
+        } else {
+            alert('Server connection error. Please refresh the page.');
+        }
+    } catch (error) {
+        console.error('Error saving UPI account:', error);
+        alert('Error saving UPI account. Please try again.');
+    }
+}
+
+// Initialize on page load
+document.addEventListener('DOMContentLoaded', async function() {
+    await initSupabase();
+    
+    // Check if user is logged in
+    const userId = localStorage.getItem('userId');
+    if (!userId) {
+        alert('Please login first');
+        window.location.href = 'login.html';
+    }
+});
+
+</script>
+
+</body>
+</html>
+

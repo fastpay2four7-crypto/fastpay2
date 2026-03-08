@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sell History - Fastpay</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:#f5f6fa;color:#333;}
+.page-container{max-width:480px;margin:auto;min-height:100vh;background:#fff;box-shadow:0 0 20px rgba(0,0,0,0.1);}
+.header{background:linear-gradient(135deg,#00B894,#55EFC4);padding:20px;display:flex;justify-content:space-between;align-items:center;}
+.header h2{color:#fff;font-size:20px;}
+.header a{color:#fff;font-size:20px;}
+.summary-section{padding:15px;}
+.summary-card{background:linear-gradient(135deg,#00B894,#55EFC4);padding:20px;border-radius:12px;color:#fff;margin-bottom:15px;}
+.summary-card h3{font-size:14px;opacity:0.9;margin-bottom:8px;}
+.summary-card .amount{font-size:28px;font-weight:700;}
+.summary-row{display:flex;gap:15px;}
+.summary-box{flex:1;background:#fff;padding:15px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.08);text-align:center;}
+.summary-box p{font-size:12px;color:#888;margin-bottom:5px;}
+.summary-box h4{color:#00B894;font-size:16px;}
+.orders-section{padding:15px;padding-top:0;padding-bottom:80px;}
+.section-title{font-size:14px;font-weight:600;color:#333;margin-bottom:12px;}
+.order-card{background:#fff;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,0.08);margin-bottom:12px;overflow:hidden;}
+.order-header{display:flex;justify-content:space-between;align-items:center;padding:12px 15px;background:linear-gradient(135deg,#00B894,#55EFC4);color:#fff;}
+.order-id{font-size:12px;font-weight:600;}
+.order-status{font-size:11px;padding:3px 8px;border-radius:10px;background:#fff;color:#00B894;font-weight:600;}
+.order-status.completed{background:rgba(0,184,148,0.15);color:#00B894;}
+.order-status.paid{background:rgba(0,184,148,0.15);color:#00B894;}
+.order-status.pending{background:rgba(253,203,110,0.3);color:#f39c12;}
+.order-status.cancelled{background:rgba(255,82,82,0.15);color:#ff5252;}
+.order-details{padding:15px;}
+.order-row{display:flex;justify-content:space-between;margin-bottom:8px;}
+.order-row:last-child{margin-bottom:0;}
+.order-label{font-size:13px;color:#888;}
+.order-value{font-size:13px;font-weight:600;}
+.empty-state{text-align:center;padding:50px 20px;}
+.empty-state i{font-size:60px;color:#ddd;margin-bottom:15px;}
+.empty-state h3{font-size:18px;color:#333;margin-bottom:8px;}
+.empty-state p{font-size:14px;color:#888;}
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #eee;}
+.nav-item{text-align:center;color:#888;font-size:11px;text-decoration:none;}
+.nav-item i{font-size:20px;display:block;margin-bottom:3px;}
+.nav-item.active{color:#6C5CE7;}
+.center-btn{background:#6C5CE7;color:#fff;width:45px;height:45px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-top:-20px;}
+</style>
+</head>
+<body>
+<div class="page-container">
+<div class="header">
+<a href="profile.html"><i class="fa fa-arrow-left"></i></a>
+<h2>Sell History</h2>
+<div></div>
+</div>
+<div class="summary-section">
+<div class="summary-card">
+<h3>Total Sell Amount</h3>
+<div class="amount" id="totalSellAmount">Rs0</div>
+</div>
+<div class="summary-row">
+<div class="summary-box">
+<p>Sell Orders</p>
+<h4 id="totalOrders">0</h4>
+</div>
+<div class="summary-box">
+<p>Total Earned</p>
+<h4 id="totalEarned">Rs0</h4>
+</div>
+</div>
+</div>
+<div class="orders-section">
+<div class="section-title">Sell Orders</div>
+<div id="ordersList">
+<div style="text-align:center;padding:30px;color:#888;">Loading...</div>
+</div>
+</div>
+</div>
+<div class="bottom-nav">
+<a href="home.html" class="nav-item"><i class="fa fa-home"></i><span>Home</span></a>
+<a href="order.html" class="nav-item"><i class="fa fa-list"></i><span>Order</span></a>
+<a href="upi.html" class="nav-item center-btn"><i class="fa fa-plus"></i></a>
+<a href="team.html" class="nav-item"><i class="fa fa-users"></i><span>Team</span></a>
+<a href="profile.html" class="nav-item active"><i class="fa fa-user"></i><span>My</span></a>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../supabase.js/supabase.js"></script>
+<script src="../js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async function() {
+    await initSupabase();
+    loadSellOrders();
+});
+
+async function loadSellOrders() {
+    const userId = localStorage.getItem('userId');
+    if (!userId) {
+        document.getElementById('ordersList').innerHTML = '<p style="color:#888;text-align:center;padding:30px;">Please login first</p>';
+        return;
+    }
+
+    try {
+        if (!window.db || typeof window.db.getOrdersByType !== 'function') {
+            document.getElementById('ordersList').innerHTML = '<p style="color:#ff5252;text-align:center;padding:30px;">Server not connected</p>';
+            return;
+        }
+
+        const result = await window.db.getOrdersByType('sell', userId);
+        const orders = result.data;
+        const error = result.error;
+
+        if (error) {
+            document.getElementById('ordersList').innerHTML = '<p style="color:#ff5252;text-align:center;padding:30px;">Error loading orders</p>';
+            return;
+        }
+
+        if (!orders || orders.length === 0) {
+            document.getElementById('ordersList').innerHTML = '<div class="empty-state"><i class="fa fa-upload"></i><h3>No Sell Orders</h3><p>You haven\'t placed any sell orders yet</p></div>';
+            return;
+        }
+
+        const paid = orders.filter((o) => String(o.status || '').toLowerCase() === 'paid');
+        const totalAmount = paid.reduce((sum, o) => sum + Number(o.amount || 0), 0);
+        const totalReward = paid.reduce((sum, o) => sum + Number(o.reward || 0), 0);
+
+        document.getElementById('totalOrders').textContent = orders.length;
+        document.getElementById('totalSellAmount').textContent = 'Rs' + totalAmount.toLocaleString();
+        document.getElementById('totalEarned').textContent = 'Rs' + totalReward.toLocaleString();
+
+        let html = '';
+        orders.forEach(function(order) {
+            const dateStr = new Date(order.created_at).toLocaleDateString();
+            const timeStr = new Date(order.created_at).toLocaleTimeString();
+            const status = String(order.status || 'pending').toLowerCase();
+
+            html += '<div class="order-card">';
+            html += '<div class="order-header">';
+            html += '<div class="order-id">#' + order.id + '</div>';
+            html += '<div class="order-status ' + status + '">' + status.charAt(0).toUpperCase() + status.slice(1) + '</div>';
+            html += '</div>';
+            html += '<div class="order-details">';
+            html += '<div class="order-row"><span class="order-label">Amount</span><span class="order-value" style="color:#00B894;font-weight:700;font-size:16px;">Rs' + Number(order.amount || 0).toLocaleString() + '</span></div>';
+            html += '<div class="order-row"><span class="order-label">Date</span><span class="order-value">' + dateStr + ' ' + timeStr + '</span></div>';
+            html += '</div>';
+            html += '</div>';
+        });
+
+        document.getElementById('ordersList').innerHTML = html;
+    } catch (error) {
+        document.getElementById('ordersList').innerHTML = '<p style="color:#ff5252;text-align:center;padding:30px;">Error loading orders</p>';
+    }
+}
+</script>
+</body>
+</html>

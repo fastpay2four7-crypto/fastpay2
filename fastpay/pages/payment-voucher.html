@@ -1,0 +1,375 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment - Fastpay</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+html,body{height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;}
+body{background:#f5f6fa;color:#333;}
+.page-container{max-width:480px;margin:0 auto;background:#fff;min-height:100vh;padding-bottom:80px;}
+.header{background:linear-gradient(135deg,#6C5CE7,#a29bfe);padding:20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;}
+.header h2{color:#fff;font-size:20px;}
+.header a{color:#fff;font-size:20px;}
+.payment-type-badge{background:linear-gradient(135deg,#00B894,#55EFC4);color:white;text-align:center;padding:10px;font-weight:600;font-size:14px;border-radius:8px;margin:15px 15px 0;}
+.payment-type-badge.usdt{background:linear-gradient(135deg,#F7931A,#FFD700);}
+.payment-status{background:rgba(108,92,231,0.1);margin:15px;padding:20px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;}
+.status-left{display:flex;align-items:center;gap:12px;}
+.status-left i{font-size:28px;color:#6C5CE7;}
+.status-left h3{font-size:16px;}
+.status-left p{font-size:12px;color:#888;}
+.timer{font-size:18px;font-weight:700;color:#6C5CE7;font-family:monospace;}
+.cancel-btn{background:#ff5252;color:#fff;border:none;padding:8px 16px;border-radius:20px;font-weight:600;cursor:pointer;}
+.payment-info{background:#fff;margin:15px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,0.08);overflow:hidden;}
+.info-row{display:flex;justify-content:space-between;padding:15px 20px;border-bottom:1px solid #eee;}
+.info-row:last-child{border-bottom:none;}
+.info-row span:first-child{color:#888;font-size:14px;}
+.info-row > div{display:flex;align-items:center;gap:8px;}
+.info-row span:last-child{font-weight:600;font-size:14px;}
+.qr-section{text-align:center;padding:15px;}
+.qr-section img{max-width:200px;border-radius:12px;margin:10px auto;display:block;}
+.qr-section p{color:#888;font-size:14px;}
+.upload-section{margin:15px;}
+.upload-section > div:first-child{margin-bottom:15px;}
+.upload-section label{display:block;margin-bottom:8px;color:#666;font-size:14px;font-weight:500;}
+.upload-section input[type="text"]{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:14px;}
+.upload-box{border:2px dashed #ccc;padding:30px;text-align:center;border-radius:12px;cursor:pointer;}
+.upload-box i{font-size:40px;color:#6C5CE7;margin-bottom:10px;}
+.upload-box p{color:#888;font-size:14px;}
+.screenshot-preview{text-align:center;margin-top:10px;}
+.screenshot-preview img{max-width:150px;border-radius:8px;}
+.screenshot-preview button{background:#ff5252;color:#fff;border:none;padding:5px 10px;border-radius:5px;margin-top:5px;cursor:pointer;}
+.submit-btn{margin:15px;width:calc(100% - 30px);background:linear-gradient(135deg,#6C5CE7,#a29bfe);color:#fff;border:none;padding:16px;border-radius:12px;font-size:16px;font-weight:600;cursor:pointer;}
+.submit-btn:disabled{background:#ccc;cursor:not-allowed;}
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #eee;z-index:100;}
+.nav-item{text-align:center;color:#888;font-size:11px;text-decoration:none;}
+.nav-item i{font-size:20px;display:block;margin-bottom:3px;}
+.nav-item.active{color:#6C5CE7;}
+.center-btn{background:linear-gradient(135deg,#6C5CE7,#a29bfe);color:#fff;width:45px;height:45px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-top:-20px;}
+.usdt-info{background:linear-gradient(135deg,#F7931A, #FFD700);padding:20px;border-radius:12px;color:#fff;margin:15px;text-align:center;}
+.usdt-info h3{font-size:18px;margin-bottom:10px;}
+.usdt-info p{font-size:14px;opacity:0.9;}
+</style>
+</head>
+<body>
+<div class="page-container">
+<div class="header">
+<a href="#" onclick="cancelPayment()"><i class="fa fa-arrow-left"></i></a>
+<h2>Payment</h2>
+<div></div>
+</div>
+
+<div id="paymentBadge" class="payment-type-badge">Paying for Order</div>
+
+<div class="payment-status">
+<div class="status-left">
+<i class="fa fa-spinner"></i>
+<div><h3>Paying</h3><p>Status</p></div>
+</div>
+<div class="timer">00:20:00</div>
+<button class="cancel-btn" onclick="cancelPayment()">Cancel</button>
+</div>
+
+<!-- INR Payment Section -->
+<div id="inrSection">
+<div class="payment-info">
+<div class="info-row"><span>Amount</span><div><span id="payment-amount">Rs0</span></div></div>
+<div class="info-row"><span>Order ID</span><div><span id="order-id">---</span></div></div>
+<div class="info-row"><span>Reward</span><div><span id="payment-reward">Rs0</span></div></div>
+<div class="info-row"><span>Expected Return</span><div><span id="payment-quota">Rs0</span></div></div>
+</div>
+
+<div class="payment-info" style="margin-top:15px;">
+<div class="info-row"><span>Admin UPI</span><div><span id="admin-upi-display">loading...</span></div></div>
+<div class="qr-section">
+<img id="qr-code-display" src="" alt="QR Code" style="display:none;">
+<p id="qr-loading">Loading payment details...</p>
+</div>
+</div>
+</div>
+
+<!-- USDT Section -->
+<div id="usdtSection" style="display:none;">
+<div class="usdt-info">
+<h3><i class="fa fa-bitcoin"></i> USDT Order</h3>
+<p>You will receive USDT after payment confirmation</p>
+</div>
+
+<div class="payment-info">
+<div class="info-row"><span>USDT Amount</span><div><span id="usdt-amount">0 USDT</span></div></div>
+<div class="info-row"><span>INR Value</span><div><span id="inr-value">Rs0</span></div></div>
+<div class="info-row"><span>Bonus</span><div><span id="usdt-bonus">Rs0</span></div></div>
+<div class="info-row"><span>Total to Pay</span><div><span id="usdt-total">Rs0</span></div></div>
+</div>
+
+<div class="payment-info" style="margin-top:15px;">
+<div class="info-row"><span>Admin UPI</span><div><span id="usdt-admin-upi">loading...</span></div></div>
+<div class="qr-section">
+<img id="usdt-qr-code" src="" alt="QR Code" style="display:none;">
+<p id="usdt-qr-loading">Loading payment details...</p>
+</div>
+</div>
+</div>
+
+<div class="upload-section">
+<div>
+<label>Enter UTR / Transaction ID</label>
+<input type="text" id="utr-number" placeholder="Enter UTR number">
+</div>
+<div class="upload-box" onclick="document.getElementById('screenshot-input').click()">
+<i class="fa fa-cloud-upload"></i>
+<p>Upload Payment Screenshot</p>
+<input type="file" id="screenshot-input" accept="image/*" style="display:none;" onchange="previewScreenshot(this)">
+</div>
+<div id="screenshot-preview" style="display:none;" class="screenshot-preview">
+<img id="screenshot-img" src="" alt="Screenshot">
+<button type="button" onclick="removeScreenshot()">Remove</button>
+</div>
+</div>
+<button class="submit-btn" onclick="submitPayment()">PAY NOW</button>
+</div>
+
+<div class="bottom-nav">
+<a href="home.html" class="nav-item"><i class="fa fa-home"></i><span>Home</span></a>
+<a href="order.html" class="nav-item"><i class="fa fa-list"></i><span>Order</span></a>
+<a href="upi.html" class="nav-item center-btn"><i class="fa fa-plus"></i></a>
+<a href="team.html" class="nav-item"><i class="fa fa-users"></i><span>Team</span></a>
+<a href="profile.html" class="nav-item"><i class="fa fa-user"></i><span>My</span></a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../supabase.js/supabase.js"></script>
+<script src="../js/app.js"></script>
+<script>
+let currentOrderId = null;
+let currentOrder = null;
+let isUSDTOrder = false;
+
+function safeNumber(value) {
+    const n = Number(value);
+    return Number.isFinite(n) ? n : 0;
+}
+
+document.addEventListener("DOMContentLoaded", async function () {
+    await initSupabase();
+    if (!localStorage.getItem("userId")) {
+        window.location.href = "login.html";
+        return;
+    }
+
+    // Check if USDT order
+    const urlParams = new URLSearchParams(window.location.search);
+    isUSDTOrder = urlParams.get("type") === "usdt" || urlParams.get("usdt");
+
+    if (isUSDTOrder) {
+        setupUSDTSection();
+    }
+
+    await loadPaymentDetails();
+    await loadAdminUPI();
+    startPaymentTimer();
+});
+
+function setupUSDTSection() {
+    document.getElementById("paymentBadge").textContent = "USDT Order";
+    document.getElementById("paymentBadge").classList.add("usdt");
+    document.getElementById("inrSection").style.display = "none";
+    document.getElementById("usdtSection").style.display = "block";
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const usdtAmount = safeNumber(urlParams.get("usdt"));
+    const inrValue = safeNumber(urlParams.get("inr"));
+    const bonus = safeNumber(urlParams.get("bonus"));
+    const total = safeNumber(urlParams.get("total"));
+
+    document.getElementById("usdt-amount").textContent = usdtAmount + " USDT";
+    document.getElementById("inr-value").textContent = "Rs" + inrValue.toLocaleString();
+    document.getElementById("usdt-bonus").textContent = "Rs" + bonus.toLocaleString();
+    document.getElementById("usdt-total").textContent = "Rs" + total.toLocaleString();
+}
+
+async function loadPaymentDetails() {
+    const urlParams = new URLSearchParams(window.location.search);
+    currentOrderId = urlParams.get("order_id");
+
+    if (isUSDTOrder) return; // USDT orders don't have order_id
+
+    if (!currentOrderId && !isUSDTOrder) {
+        alert("No active order found.");
+        window.location.href = "order.html";
+        return;
+    }
+
+    if (currentOrderId && window.db && typeof window.db.getOrderById === "function") {
+        const orderRes = await window.db.getOrderById(currentOrderId);
+        if (!orderRes.error && orderRes.data) currentOrder = orderRes.data;
+    }
+
+    const amount = Number((currentOrder && currentOrder.amount) || urlParams.get("amount") || 0);
+    const reward = Number((currentOrder && currentOrder.reward) || urlParams.get("reward") || 0);
+    const quota = Number((currentOrder && currentOrder.quota) || urlParams.get("quota") || amount + reward);
+
+    document.getElementById("payment-amount").textContent = "Rs" + amount.toLocaleString();
+    document.getElementById("payment-reward").textContent = "Rs" + reward.toLocaleString();
+    document.getElementById("payment-quota").textContent = "Rs" + quota.toLocaleString();
+    document.getElementById("order-id").textContent = currentOrderId ? String(currentOrderId).slice(0, 12) : "---";
+}
+
+async function loadAdminUPI() {
+    const upiDisplay = document.getElementById(isUSDTOrder ? "usdt-admin-upi" : "admin-upi-display");
+    const qrCodeDisplay = document.getElementById(isUSDTOrder ? "usdt-qr-code" : "qr-code-display");
+    const qrLoading = document.getElementById(isUSDTOrder ? "usdt-qr-loading" : "qr-loading");
+
+    try {
+        if (!window.db || typeof window.db.getUPIDetails !== "function") {
+            if (upiDisplay) upiDisplay.textContent = "Server not connected";
+            if (qrLoading) qrLoading.textContent = "Unable to load payment details";
+            return;
+        }
+
+        const { data, error } = await window.db.getUPIDetails();
+        if (error || !data || !data.upi_id) {
+            if (upiDisplay) upiDisplay.textContent = "UPI not configured";
+            if (qrLoading) qrLoading.textContent = "Please contact admin";
+            return;
+        }
+
+        if (upiDisplay) upiDisplay.textContent = data.upi_id;
+
+        if (data.qr_code_url) {
+            qrCodeDisplay.src = data.qr_code_url;
+            qrCodeDisplay.style.display = "block";
+        } else {
+            // Generate QR from fallback API.
+            const urlParams = new URLSearchParams(window.location.search);
+            const amountRaw = Number(urlParams.get("amount") || urlParams.get("inr") || "0");
+            const amount = Number.isFinite(amountRaw) ? amountRaw.toFixed(2) : "0.00";
+            const upiUri = "upi://pay?pa=" + encodeURIComponent(data.upi_id) + "&pn=" + encodeURIComponent("Fastpay") + "&am=" + encodeURIComponent(amount) + "&cu=INR";
+            const qrApiUrl = "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" + encodeURIComponent(upiUri);
+            qrCodeDisplay.src = qrApiUrl;
+            qrCodeDisplay.style.display = "block";
+        }
+
+        if (qrLoading) qrLoading.style.display = "none";
+    } catch (error) {
+        if (upiDisplay) upiDisplay.textContent = "Error loading UPI";
+        if (qrLoading) qrLoading.textContent = "Unable to load payment details";
+    }
+}
+
+async function submitPayment() {
+    const utrNumber = (document.getElementById("utr-number").value || "").trim();
+
+    if (!utrNumber || utrNumber.length < 6) {
+        alert("Please enter a valid UTR number (minimum 6 characters).");
+        return;
+    }
+    if (!currentScreenshot) {
+        alert("Please upload payment screenshot.");
+        return;
+    }
+
+    const submitBtn = document.querySelector(".submit-btn");
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Processing...";
+
+    try {
+        const userId = localStorage.getItem("userId");
+        let screenshotUrl = null;
+
+        if (window.db && typeof window.db.uploadPaymentScreenshot === "function") {
+            const upload = await window.db.uploadPaymentScreenshot(currentScreenshot, userId);
+            if (!upload.error) screenshotUrl = upload.data;
+        }
+
+        if (isUSDTOrder) {
+            // Create USDT order
+            const urlParams = new URLSearchParams(window.location.search);
+            const usdtAmount = urlParams.get("usdt");
+            const inrValue = urlParams.get("inr");
+            const bonus = urlParams.get("bonus");
+            const total = urlParams.get("total");
+
+            const orderData = {
+                user_id: userId,
+                amount: parseFloat(inrValue),
+                reward: parseFloat(bonus),
+                quota: parseFloat(total),
+                currency: "USDT",
+                type: "buy",
+                status: "pending"
+            };
+
+            const newOrder = await createOrder(orderData);
+
+            if (newOrder.error || !newOrder.data) {
+                alert("Failed to create order: " + (newOrder.error || "Unknown error"));
+                submitBtn.disabled = false;
+                submitBtn.textContent = "PAY NOW";
+                return;
+            }
+
+            // Submit proof for verification (no wallet credit until admin verifies).
+            const submitted = await window.db.submitPaymentProof(newOrder.data.id, {
+                payment_method: "UPI",
+                utr_number: utrNumber,
+                screenshot_url: screenshotUrl
+            });
+            if (submitted.error) {
+                alert("Failed to submit payment: " + submitted.error);
+                submitBtn.disabled = false;
+                submitBtn.textContent = "PAY NOW";
+                return;
+            }
+
+            const paymentKey = urlParams.get("paymentKey");
+            if (paymentKey) localStorage.removeItem("paymentStartTime_" + paymentKey);
+
+            window.location.href = "system-check.html?order_id=" + encodeURIComponent(newOrder.data.id);
+        } else {
+            // Regular INR order
+            if (!currentOrderId) {
+                alert("No active order found.");
+                submitBtn.disabled = false;
+                submitBtn.textContent = "PAY NOW";
+                return;
+            }
+
+            const submitted = await window.db.submitPaymentProof(currentOrderId, {
+                payment_method: "UPI",
+                utr_number: utrNumber,
+                screenshot_url: screenshotUrl
+            });
+
+            if (submitted.error) {
+                alert("Failed to submit payment: " + submitted.error);
+                submitBtn.disabled = false;
+                submitBtn.textContent = "PAY NOW";
+                return;
+            }
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const paymentKey = urlParams.get("paymentKey") || currentOrderId;
+            localStorage.removeItem("paymentStartTime_" + paymentKey);
+
+            window.location.href = "system-check.html?order_id=" + encodeURIComponent(currentOrderId);
+        }
+    } catch (error) {
+        alert("Error submitting payment. Please try again.");
+        submitBtn.disabled = false;
+        submitBtn.textContent = "PAY NOW";
+    }
+}
+
+function cancelPayment() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const paymentKey = urlParams.get("paymentKey") || currentOrderId || "";
+    if (paymentKey) localStorage.removeItem("paymentStartTime_" + paymentKey);
+    window.location.href = "order.html";
+}
+</script>
+</body>
+</html>
